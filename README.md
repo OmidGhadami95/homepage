@@ -2,7 +2,7 @@
 # About Me
   <div style="flex: 3; padding: 15px;">
       <p>
-         I am a Ph.D. student at Old Dominion University (ODU), Norfolk, Virginia, United States, working under the supervision of <strong><a href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a></strong>. Before joining ODU, I received my M.S. in Computer Science from Indiana University Indianapolis (IUI), Indianapolis, Indiana. I also obtained my M.Sc. in Software Engineering under the supervision of <strong><a href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&hl=en">Dr. Alireza Rezvanian</a></strong> in December 2023 at the University of Science and Culture, Tehran, Iran, where I ranked 1st in my program.
+         I am a Ph.D. student in Electrical and Computer Engineering (ECE) at Old Dominion University (ODU), Norfolk, Virginia, United States, working under the supervision of <strong><a href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a></strong>. Before joining ODU, I received my M.S. in Computer Science from Indiana University Indianapolis (IUI), Indianapolis, Indiana. I also obtained my M.Sc. in Software Engineering under the supervision of <strong><a href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&hl=en">Dr. Alireza Rezvanian</a></strong> in December 2023 at the University of Science and Culture, Tehran, Iran, where I ranked 1st in my program.
       </p>
       <h4 style="margin-bottom: 0;">Advisors:</h4>
       <ul style="margin-top: 8px;">
@@ -76,11 +76,11 @@
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
         <strong>Old Dominion University (ODU), Norfolk, VA, US</strong>
-        <br>Ph.D. student
+        <br>Ph.D., Electrical and Computer Engineering
         <br>Advisor: <a href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a>
       </div>
       <div>
-        <strong>2026-Present</strong>
+        <strong>Fall 2026-Present</strong>
       </div>
     </div>
   </li>
