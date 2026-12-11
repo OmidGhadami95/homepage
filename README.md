@@ -2,11 +2,16 @@
 # About Me
   <div style="flex: 3; padding: 15px;">
       <p>
-         I am a PhD student in Computer Science at Indiana University Indianapolis (IUI), Indianapolis, Indiana, United States under the supervision of <strong><a href="https://scholar.google.com/citations?user=U7x7R6YAAAAJ&hl=en">Dr. Hyeju Jang</a></strong>. Also, I obtained my M.Sc. in Software Engineering major under the supervision of <strong><a href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&hl=en">Dr. Alireza Rezvanian</a></strong> in December 2023 at the University of Science and Culture, Tehran, Iran.
+         I am a Ph.D. student at Old Dominion University (ODU), Norfolk, Virginia, United States, working under the supervision of <strong><a href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a></strong>. Before joining ODU, I received my M.S. in Computer Science from Indiana University Indianapolis (IUI), Indianapolis, Indiana. I also obtained my M.Sc. in Software Engineering under the supervision of <strong><a href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&hl=en">Dr. Alireza Rezvanian</a></strong> in December 2023 at the University of Science and Culture, Tehran, Iran, where I ranked 1st in my program.
       </p>
+      <h4 style="margin-bottom: 0;">Advisors:</h4>
+      <ul style="margin-top: 8px;">
+        <li><strong>Ph.D. advisor:</strong> <a href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a>, Professor, Department of Electrical and Computer Engineering, Old Dominion University</li>
+        <li><strong>M.Sc. advisor:</strong> <a href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&hl=en">Dr. Alireza Rezvanian</a>, University of Science and Culture, Tehran, Iran</li>
+      </ul>
       <h4 style="margin-bottom: 0;">Research interests:</h4>
-    <p style="margin-top: 8;">
-        Medical and HCI applications of Machine Learning, Natural Language Processing, Deep Learning, Computer Vision, NLP
+    <p style="margin-top: 8px;">
+        Machine Learning, Natural Language Processing (NLP), Medical &amp; Healthcare AI, Computer Vision, Temporal Robustness
     </p>
   </div>
 
@@ -16,37 +21,47 @@
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> Ranked 1st </strong> in the master's among 28 students of Software Engineering major with a <strong> 4/ 4 GPA </strong> at the University of Science and Culture, Tehran, Iran. 
+        <strong> NSF/EMBS/Google NextGen Scholar Recognition </strong> at the IEEE EMBS International Conference on Biomedical and Health Informatics (BHI 2025).
       </div>
       <div>
-        <strong>2023</strong>
+        <strong>Oct. 2025</strong>
       </div>
     </div>
   </li>
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> Outstanding Student Researcher Awarded National Medal </strong> among the students of the University of Science and Culture. 
+        <strong> Outstanding Student Researcher Awarded National Medal </strong> among the students of the University of Science and Culture, Tehran, Iran.
       </div>
       <div>
-        <strong>2023-4</strong>
+        <strong>2024</strong>
       </div>
     </div>
   </li>
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> Honorary Diploma </strong> from the Symposium of Frontiers in Computer and Data Sciences, hosted by Khatam University, Tehran, Iran.
+        <strong> Honorary Diploma </strong> for outstanding research at the Frontiers in Computer and Data Science Symposium, hosted by Khatam University, Tehran, Iran.
       </div>
       <div>
-        <strong>2023</strong>
+        <strong>Apr. 2024</strong>
       </div>
     </div>
   </li>
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> ISO 9001 in quality </strong> for manufacturing of Solid, Semi Tubular Rivet and Electric Contact Rivet as the product manager of Electro Sadra Company, Tehran, Iran.
+        <strong> Ranked 1st </strong> in the M.Sc. among 28 students of the Software Engineering major with a <strong> 4/4 GPA </strong> at the University of Science and Culture, Tehran, Iran.
+      </div>
+      <div>
+        <strong>2019-2023</strong>
+      </div>
+    </div>
+  </li>
+  <li style="margin-bottom: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="flex: 3;">
+        <strong> ISO 9001:2015 in quality </strong> for manufacturing of Solid, Semi-Tubular, and Electric Contact Rivets as the product manager of Electro Sadra Company, Tehran, Iran.
       </div>
       <div>
         <strong>2022</strong>
@@ -60,11 +75,25 @@
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong>Indiana University Indianapolis, IN, US</strong>
-        <br>PhD, Computer Science
+        <strong>Old Dominion University (ODU), Norfolk, VA, US</strong>
+        <br>Ph.D. student
+        <br>Advisor: <a href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a>
       </div>
       <div>
-        <strong>2024-...</strong>
+        <strong>2026-Present</strong>
+      </div>
+    </div>
+  </li>
+  <li style="margin-bottom: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="flex: 3;">
+        <strong>Indiana University Indianapolis (IUI), Indianapolis, IN, US</strong>
+        <br>M.S., Computer Science
+        <br>GPA: 3.64/ 4
+        <br>Graduate coursework: Machine Learning, Natural Language Processing, Deep Learning, Algorithm Design &amp; Analysis, Data Visualization, Data Mining
+      </div>
+      <div>
+        <strong>2024-2026</strong>
       </div>
     </div>
   </li>
@@ -73,7 +102,8 @@
       <div style="flex: 3;">
         <strong>University of Science and Culture, Tehran, Iran</strong>
         <br>M.Sc., Software Engineering
-        <br>Thesis: Real-time emotion recognition using EfficientNetV2
+        <br>Thesis: Real-time facial emotion recognition using EfficientNetV2
+        <br>Advisor: <a href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&hl=en">Dr. Alireza Rezvanian</a>
         <br>GPA: 4/ 4 (18.83 out of 20). Ranked 1st among 28 students
       </div>
       <div>
@@ -84,8 +114,9 @@
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong>Islamic Azad University, Tehran, Iran</strong>
+        <strong>Islamic Azad University, North Tehran Branch, Tehran, Iran</strong>
         <br>B.Sc., Information Technology Engineering
+        <br>Thesis: Developing a user interface for university course registration using Java and SQLite
       </div>
       <div>
         <strong>2013-2019</strong>
@@ -97,17 +128,19 @@
 # Publication Records
 <ul>
   <li style="margin-bottom: 10px;">
-    (Submitted) Omid Ghadami, Alireza Rezvanian, Saeed Shakuri, and Mohammad Hojjat, ”Real-time facial emotion
-recognition in smartphones using EfficientNetV2 and quantization-aware training.”, Multimedia Tools and Application, Springer
+    (Submitted, Jan. 2026) Omid Ghadami, Alireza Rezvanian, Saeed Shakuri, and Mohammad Hojjat, “Real-time facial emotion recognition on smartphones using EfficientNetV2 and quantization-aware training”, Multimedia Tools and Applications, Springer.
   </li>
   <li style="margin-bottom: 10px;">
-    <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BzxHbp8AAAAJ&citation_for_view=BzxHbp8AAAAJ:u5HHmVD_uO8C"> Omid Ghadami, Alireza Rezvanian, and Saeed Shakuri, ”Scalable real-time emotion recognition using EfficientNetV2 and resolution scaling.” In 2024 10th International Conference on Web Research (ICWR), IEEE, April 2024 (IJWR)</a>
+    <a href="https://ieeexplore.ieee.org/document/11269499"> Omid Ghadami, Kruthika Gaddam, Mahesh Moodukonaje, Hyeju Jang, and Hee-Tae Jung, “Estimating the Risk of Depression and Care Burden among Dementia Caregivers: A Feasibility Study”, IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI), IEEE, October 2025</a>
   </li>
   <li style="margin-bottom: 10px;">
     <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BzxHbp8AAAAJ&citation_for_view=BzxHbp8AAAAJ:d1gkVwhDpl0C"> Omid Ghadami, Alireza Rezvanian, “A Scalable Method for Real-Time Facial Emotion Recognition Using a Polynomial Equation”, International Journal of Web Research (IJWR), October 2024</a>
   </li>
   <li style="margin-bottom: 10px;">
-    <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BzxHbp8AAAAJ&citation_for_view=BzxHbp8AAAAJ:u-x6o8ySG0sC"> Mohammad Hojjat, Mohammad Javad Shayegan, and Omid Ghadami, ”Low-Dose CT Image Denoising based on EfficientNetV2 and Wasserstein GAN” In 2024 10th International Conference on Web Research (ICWR), IEEE, April 2024</a>
+    <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BzxHbp8AAAAJ&citation_for_view=BzxHbp8AAAAJ:u5HHmVD_uO8C"> Omid Ghadami, Alireza Rezvanian, and Saeed Shakuri, “Scalable real-time emotion recognition using EfficientNetV2 and resolution scaling”, 10th International Conference on Web Research (ICWR), IEEE, April 2024</a>
+  </li>
+  <li style="margin-bottom: 10px;">
+    <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=BzxHbp8AAAAJ&citation_for_view=BzxHbp8AAAAJ:u-x6o8ySG0sC"> Mohammad Hojjat, Mohammad Javad Shayegan, and Omid Ghadami, “Low-Dose CT Image Denoising based on EfficientNetV2 and Wasserstein GAN”, 10th International Conference on Web Research (ICWR), IEEE, April 2024</a>
   </li>
 </ul>
 
@@ -116,11 +149,22 @@ recognition in smartphones using EfficientNetV2 and quantization-aware training.
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> Emotion recognition using CNNs on CK+, FER2013, and KDEF datasets </strong>
-        <br> Further research on the facial emotion recognition using different Deep Learning methods, Quantization-Aware Training (QAT), and Post-Training Quantization (PTQ). A part of this research is in <strong><a href="https://github.com/OmidGhadami95/EfficientNetV2_Quantization_CK"> this link.</a></strong>
+        <strong> When Should an LLM Retrieve? Lightweight Active RAG for Scientific Claim Verification </strong>
+        <br> Confidence-gated retrieval-augmented generation with a frozen Qwen2.5-7B-Instruct on the SciFact benchmark, compared against claim-only inference and always-retrieve RAG. The gate cut retrieval calls by 55.7% and latency by 60%, at a cost in macro-F1, and performed close to a random gate at the same call budget. Code, report, and figures are in <strong><a href="https://github.com/OmidGhadami95/active-rag-scifact"> this link.</a></strong>
       </div>
       <div>
-        <strong>2022-2023</strong>
+        <strong>2026</strong>
+      </div>
+    </div>
+  </li>
+  <li style="margin-bottom: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="flex: 3;">
+        <strong> Emotion recognition using deep learning on CK+, FER2013, and KDEF datasets </strong>
+        <br> Comprehensive research on facial emotion recognition using different Deep Learning methods, Quantization-Aware Training (QAT), and Post-Training Quantization (PTQ). A part of this research is in <strong><a href="https://github.com/OmidGhadami95/EfficientNetV2_Quantization_CK"> this link.</a></strong>
+      </div>
+      <div>
+        <strong>2021-2023</strong>
       </div>
     </div>
   </li>
@@ -157,10 +201,21 @@ recognition in smartphones using EfficientNetV2 and quantization-aware training.
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
         <strong> Research Assistant, Indiana University Indianapolis (IUI), Indianapolis, Indiana, United States </strong>
-        <br>	Research Assistant of Dr. Hyeju Jang.
+        <br>	Research on NLP and machine learning for healthcare, including estimating depression risk and care burden among dementia caregivers from their narratives.
       </div>
       <div>
-        <strong>Spring 2024</strong>
+        <strong>Spring 2025 - Summer 2026</strong>
+      </div>
+    </div>
+  </li>
+  <li style="margin-bottom: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="flex: 3;">
+        <strong> Presenter | IEEE EMBS International Conference on Biomedical and Health Informatics (BHI 2025), Atlanta, Georgia, United States</strong>
+        <br>	Presented the accepted paper ‘‘Estimating the Risk of Depression and Care Burden among Dementia Caregivers: A Feasibility Study’’.
+      </div>
+      <div>
+        <strong>Oct. 2025</strong>
       </div>
     </div>
   </li>
@@ -168,62 +223,68 @@ recognition in smartphones using EfficientNetV2 and quantization-aware training.
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
         <strong> Teaching Assistant, Indiana University Indianapolis (IUI), Indianapolis, Indiana, United States </strong>
-        <br>	Teaching assistant of the Graduate Computer Vision Course.
+        <br>	Teaching assistant of the graduate Computer Vision course: grading exams and assignments and holding office hours to answer students’ technical questions.
       </div>
       <div>
         <strong>Fall 2024</strong>
       </div>
     </div>
   </li>
-
+  <li style="margin-bottom: 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div style="flex: 3;">
+        <strong> Peer Reviewer</strong>
+        <br>	Reviewer for The Journal of Engineering, Wiley.
+      </div>
+      <div>
+        <strong>2024 - 2026</strong>
+      </div>
+    </div>
+  </li>
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
         <strong> Presenter | International Conference on Web Research (ICWR 2024), Tehran, Iran</strong>
-        <br>	Presenter of the ''Scalable real-time emotion recognition using EfficientNetV2 and resolution scaling'' paper.
+        <br>	Presenter of the ‘‘Scalable real-time emotion recognition using EfficientNetV2 and resolution scaling’’ paper.
       </div>
       <div>
         <strong>April 2024</strong>
       </div>
     </div>
   </li>
-
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
         <strong> Presenter | International Conference on Web Research (ICWR 2024), Tehran, Iran</strong>
-        <br>	Delivered a technical tutorial on deploying lightweight deep learning models for real-time facial emotion recognition on smartphones, showcasing optimized frameworks for low-latency inference (<40ms) and mobile-optimized architectures (EfficientNetV2, TensorFlow Lite).
+        <br>	Delivered a technical tutorial on deploying lightweight deep learning models for real-time facial emotion recognition on smartphones, showcasing optimized frameworks for low-latency inference (&lt;40ms) and mobile-optimized architectures (EfficientNetV2, TensorFlow Lite).
       </div>
       <div>
         <strong>April 2024</strong>
       </div>
     </div>
   </li>
-
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> Presenter | Frontiers in Computer and Data Science held by Khatam University & TeIAS, Tehran, Iran</strong>
-        <br>	Presenter of ''Low-latency sentiment recognition on smartphones using CNNs and INT8 QAT'' which is a one-page paper.
+        <strong> Presenter | Frontiers in Computer and Data Science held by Khatam University &amp; TeIAS, Tehran, Iran</strong>
+        <br>	Presenter of ‘‘Low-latency sentiment recognition on smartphones using CNNs and INT8 QAT’’ which is a one-page paper.
       </div>
       <div>
         <strong>April 2024</strong>
       </div>
     </div>
   </li>
-
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
-        <strong> Article Reviewer</strong>
-        <br>	Article Reviewer of Wiley for one journal paper.
+        <strong> Teaching Assistant, University of Science and Culture, Tehran, Iran</strong>
+        <br>	Teaching assistant of the undergraduate Machine Learning course: grading exams and assignments.
       </div>
       <div>
-        <strong>March 2024</strong>
+        <strong>Fall 2023</strong>
       </div>
     </div>
   </li>
-
   <li style="margin-bottom: 15px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
       <div style="flex: 3;">
@@ -235,18 +296,13 @@ recognition in smartphones using EfficientNetV2 and quantization-aware training.
       </div>
     </div>
   </li>
+</ul>
 
-  <li style="margin-bottom: 15px;">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-      <div style="flex: 3;">
-        <strong> Teaching Assistant, University of Science and Culture, Tehran, Iran</strong>
-        <br>	Teaching assistant of the Undergraduate Machine Learning course.
-      </div>
-      <div>
-        <strong>Fall 2023</strong>
-      </div>
-    </div>
-  </li>
+# Skills
+<ul>
+  <li style="margin-bottom: 10px;"><strong>Programming &amp; ML:</strong> Python (NumPy, Pandas, Matplotlib, scikit-learn, spaCy, PyTorch, TensorFlow, Hugging Face Transformers), SQLite, Git</li>
+  <li style="margin-bottom: 10px;"><strong>Research:</strong> LaTeX, Mendeley, Zotero, academic writing, peer review</li>
+  <li style="margin-bottom: 10px;"><strong>Other:</strong> Leadership and teamwork, Trello (time management), Microsoft Office</li>
 </ul>
 
 # Certificates
