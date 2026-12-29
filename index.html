@@ -11,6 +11,8 @@
 <script defer src="assets/site.js"></script>
 <script defer src="assets/portrait.js"></script>
 <script defer src="assets/draw.js"></script>
+<link rel="stylesheet" href="assets/experiment.css">
+<script defer src="assets/experiment.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -119,6 +121,51 @@
       <div class="meta">Manuscript <span>Submitted Jan 2026</span></div>
       <div>Real-time facial emotion recognition on smartphones using EfficientNetV2 and quantization-aware training</div>
     </aside>
+  </section>
+  <section class="shell band" id="selective-projects" aria-labelledby="proj-title">
+    <div class="section-head"><h2 id="proj-title">Selected projects</h2><a class="more" href="https://github.com/OmidGhadami95">All on GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+<article class="sf-panel" aria-labelledby="sf-title">
+  <div class="sf-story">
+    <h3 id="sf-title">When should a language model retrieve evidence?</h3>
+    <p>I tested Qwen2.5-7B-Instruct on the SciFact development set. The confidence gate searches for evidence only when the model’s score falls below 0.995.</p>
+    <p class="sf-insight">The gate cut searches by 55.7%, but macro-F1 fell from 0.668 to 0.546. Searching for the same number of claims at random averaged 0.535.</p>
+    <a href="https://github.com/OmidGhadami95/active-rag-scifact">Code and report <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="sf-chart">
+    <fieldset class="sf-policies" hidden>
+      <legend class="sf-sr">When to retrieve evidence</legend>
+      <label><input class="sf-sr" name="sf-policy" type="radio" value="never"><span>Never</span></label>
+      <label><input class="sf-sr" name="sf-policy" type="radio" value="gate" checked><span>Confidence gate</span></label>
+      <label><input class="sf-sr" name="sf-policy" type="radio" value="always"><span>Always</span></label>
+    </fieldset>
+    <div class="sf-dots" hidden aria-hidden="true"></div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="sf-caption"><span class="sf-sr" data-sf-policy>Confidence gate. </span><strong data-sf-count>133</strong> of 300 claims used retrieval</p>
+      <dl class="sf-stats">
+        <div><dt>Accuracy</dt><dd data-sf-accuracy>56.0%</dd></div>
+        <div><dt>Macro-F1</dt><dd data-sf-f1>0.546</dd></div>
+        <div><dt>Time / claim</dt><dd data-sf-time>0.502 s</dd></div>
+      </dl>
+    </div>
+  </div>
+</article>
+    <div class="project-list">
+    <a href="https://github.com/OmidGhadami95/EfficientNetV2_Quantization_CK">
+      <h3>Facial expression recognition on mobile devices</h3>
+      <p>I compared quantization during and after training to run EfficientNetV2 on a phone. My broader study covered CK+, FER2013 and KDEF.</p>
+      <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+    </a>
+    <a href="https://github.com/OmidGhadami95/Geolife-OutlierDetection-TMD">
+      <h3>Transport mode detection</h3>
+      <p>I explored the GeoLife and SHL datasets to identify travel modes. These notebooks show how I inspected unusual GPS traces in GeoLife.</p>
+      <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+    </a>
+    <a href="https://github.com/OmidGhadami95/EfficientNetV2B0---PlantVillage">
+      <h3>Plant disease classification</h3>
+      <p>I adapted a pretrained EfficientNetV2-B0 network to classify plant diseases from leaf photographs in PlantVillage.</p>
+      <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+    </a>
+    </div>
   </section>
 </main>
 <footer id="contact" class="shell"><h2>Get in touch</h2><a href="mailto:oghad001@odu.edu">oghad001@odu.edu</a></footer>
