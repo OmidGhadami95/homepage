@@ -23,3 +23,17 @@ document.addEventListener('click', e => {if (!menu.contains(e.target)) toggleMen
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) {toggleMenu(false); menu.focus()}
 });
+
+const filters = document.querySelector('.filters');
+const papers = Array.from(document.querySelectorAll('[data-topics]'));
+filters.hidden=false;
+filters.addEventListener('click',event=>{
+  const selected=event.target.closest('button');
+  if(!selected) return;
+  const field=selected.dataset.filter;
+  filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+  for (const paper of papers) paper.hidden = field!=='all' && !paper.dataset.topics.split(' ').includes(field);
+  const count=papers.filter(e=> !e.hidden && e.tagName==='ARTICLE').length;
+  document.querySelector('#count').textContent = count+' published '+(count===1?'paper':'papers')+
+    (document.querySelector('.submission').hidden?'':' and one submitted manuscript');
+});
