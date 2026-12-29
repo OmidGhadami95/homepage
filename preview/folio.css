@@ -1,0 +1,97 @@
+/* Folio — a journal cover and a ruled, numbered research record. */
+@media screen {
+html[data-design=folio]{
+ --paper:#faf6ec;--ink:#211e19;--text:#37332e;--blue:#b52f16;--muted:#676051;
+ --soft:#efe9da;--line:#c9c2b1;--red:#cf3519;--sheet:#fffdf7;
+ --cover:min(89vw,1220px);--display:min(17.05vw,234px);
+}
+html[data-design=folio][data-theme=dark]{
+ --paper:#1c1b18;--ink:#fff7e6;--text:#e6dfd0;--blue:#ff957a;--muted:#c2b9a8;
+ --soft:#292721;--line:#514c43;--red:#ff7655;--sheet:#24221e;
+}
+html[data-design=folio] ::selection{background:#f7b7a4;color:#211611}
+html[data-design=folio] header{border-bottom:1px solid var(--ink)}
+html[data-design=folio] .mark{font:italic 400 43px/.98 var(--serif);letter-spacing:-.09em}
+html[data-design=folio] nav{background:none;border:0;border-radius:0}
+html[data-design=folio] nav a{border-radius:0;position:relative}
+html[data-design=folio] nav a[aria-current]{background:none;color:var(--blue);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+html[data-design=folio] .play-link{background:#b63117;color:#fffdf7;border-radius:2px}
+html[data-design=folio] .play-link:hover{background:var(--ink);color:var(--paper)}
+html[data-design=folio] #about-me{background:none}
+html[data-design=folio] .hero{width:var(--cover);padding-block:0 clamp(44px,6vw,86px);gap:0 5%;align-items:start;grid-template-columns:44% 51%;position:relative}
+html[data-design=folio] .intro h1{width:var(--cover);font-size:var(--display);line-height:1.04;letter-spacing:-.05em;word-spacing:.015em;white-space:nowrap;border-bottom:3px double var(--ink);padding-block:.065em .067em;margin:0 0 clamp(24px,3vw,42px)}
+html[data-design=folio] .intro h1 em{color:var(--red);letter-spacing:-.05em}
+html[data-design=folio] .intro h1 span{color:var(--red)}
+html[data-design=folio] .identity{min-height:112px;gap:15px}
+html[data-design=folio] .identity img,html[data-design=folio] .desk{box-shadow:none;border-radius:2px;filter:grayscale(85%) sepia(13%) contrast(1.07)}
+html[data-design=folio] .identity img{width:72px;height:86px}
+html[data-design=folio] .eyebrow{font-size:12px}
+html[data-design=folio] .place{font-size:15px}
+html[data-design=folio] .intro p{font-size:clamp(17px,1.36vw,20px);line-height:1.5}
+html[data-design=folio] .intro p:first-of-type{font:400 clamp(29px,2.8vw,42px)/1.12 var(--serif);letter-spacing:-.02em;margin-top:24px;color:var(--ink)}
+html[data-design=folio] .intro p a{font-weight:400;white-space:nowrap}
+html[data-design=folio] .interests{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+html[data-design=folio] #interest-title{font-weight:550;color:var(--muted)}
+html[data-design=folio] .interests li:before{border-radius:0;transform:rotate(45deg)}
+html[data-design=folio] .interests li{font-weight:500}
+html[data-design=folio] .profiles{margin-top:20px}
+html[data-design=folio] .profiles a{font-weight:550}
+html[data-design=folio] #playground{grid-column:2;position:relative;z-index:1}
+html[data-design=folio] :is(#lab,#guide){--stroke:var(--line);--panel:var(--sheet);--control:var(--soft);--dim:var(--muted);--primary:#af301a;--accent:var(--blue);--tint:var(--soft);border-radius:0;box-shadow:none;border:1px solid var(--line)}
+html[data-design=folio] :is(#studio,#map,#datasets,#lab button,.go,.filters button){border-radius:2px}
+html[data-design=folio] #lab-title{font:400 clamp(23px,4.4cqi,32px)/1.12 var(--serif);letter-spacing:-.023em}
+html[data-design=folio] #lab #datasets button[aria-pressed=true]{box-shadow:none}
+html[data-design=folio] #lab #run:hover{background:#882511}
+html[data-design=folio] main{counter-reset:chapter}
+html[data-design=folio] main :is(#research,#publication-records,#experience,#selective-projects).band{--paper:inherit;--soft:inherit;--line:inherit;--blue:inherit;--text:inherit;--ink:inherit;--muted:inherit;counter-increment:chapter;border-top:1px solid var(--ink)}
+html[data-design=folio] .band:before{display:none}
+html[data-design=folio] main #research,html[data-design=folio] main #experience{background:var(--soft)}
+html[data-design=folio] main #selective-projects.band{--paper:#24211f;--ink:#fff9e8;--text:#e9decc;--line:#635853;--muted:#cfc0b5;--blue:#ff9574;--soft:#423932;background:var(--paper)}
+html[data-design=folio] .section-head h2{font-size:clamp(40px,5.35vw,78px);line-height:1.05;letter-spacing:-.038em}
+html[data-design=folio] .band .section-head h2:before{content:counter(chapter,decimal-leading-zero);font:500 clamp(11px,1.1vw,16px)/1 var(--mono);vertical-align:top;display:inline-block;margin:.69em 1.1em 0 0;letter-spacing:0;color:var(--blue)}
+html[data-design=folio] .more{font-weight:550}
+html[data-design=folio] .topics h3,html[data-design=folio] .paper h3,html[data-design=folio] .project-list h3{font:400 clamp(27px,2.45vw,36px)/1.1 var(--serif);letter-spacing:-.014em}
+html[data-design=folio] .paper .meta{font:italic 400 32px/1 var(--serif)}
+html[data-design=folio] .track h3{font-style:italic}
+html[data-design=folio] .track h4{font-weight:600}
+html[data-design=folio] #contact{background:#af301b;color:#fff9ec}
+html[data-design=folio] #contact h2{font-size:clamp(62px,8vw,119px)}
+@media(min-width:931px){
+ html[data-design=folio] .hero{padding-top:calc(var(--display)*1.172 + 3px + clamp(24px,3vw,42px))}
+ html[data-design=folio] .intro h1{position:absolute;top:0;left:0}
+}
+@media(min-width:931px) and (max-width:1070px){
+ html[data-design=folio] .identity img{width:54px;height:66px}
+ html[data-design=folio] .identity{gap:10px}
+ html[data-design=folio] .eyebrow{font-size:10px}
+ html[data-design=folio] .place{font-size:13px}
+}
+@media(max-width:930px){
+ html[data-design=folio]{--cover:min(89vw,720px);--display:min(17.05vw,138px)}
+ html[data-design=folio] .mark{font-size:34px}
+ html[data-design=folio] .hero,html[data-design=folio] .intro{display:block}
+ html[data-design=folio] .intro{display:flex;flex-direction:column}
+ html[data-design=folio] .intro h1{order:-1}
+ html[data-design=folio] #playground{margin-top:35px}
+ html[data-design=folio] .intro p:first-of-type{font-size:clamp(28px,5vw,40px)}
+}
+@media(max-width:620px){
+ html[data-design=folio]{--cover:90vw;--display:17.15vw}
+ html[data-design=folio] .identity{min-height:67px;gap:10px}
+ html[data-design=folio] .identity img{width:52px;height:62px}
+ html[data-design=folio] .eyebrow{font-size:10px}
+ html[data-design=folio] .place{font-size:13px}
+ html[data-design=folio] .intro p{font-size:16px}
+ html[data-design=folio] .intro p:first-of-type{font-size:clamp(25px,6.9vw,34px);margin-top:17px}
+ html[data-design=folio] .intro h1{padding-block:.26em .22em;margin-bottom:21px}
+ html[data-design=folio] .interests{margin-top:18px}
+ html[data-design=folio] .profiles{margin-top:14px}
+ html[data-design=folio] #playground{margin-top:24px}
+ html[data-design=folio] .section-head h2{font-size:clamp(31px,8.8vw,46px)}
+ html[data-design=folio] .band .section-head h2:before{margin-right:.55em}
+ html[data-design=folio] .paper .meta{font-size:25px}
+}
+@media(max-width:930px) and (max-height:480px) and (min-width:560px){
+ html[data-design=folio] .mark{font-size:25px}
+}
+}

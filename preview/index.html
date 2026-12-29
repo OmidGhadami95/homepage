@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/og.png" type="image/png">
+<meta name="theme-color" content="#fafaf7">
+<title>Omid Ghadami | AI Researcher at Old Dominion University</title>
+<meta name="description" content="Omid Ghadami is a PhD student at Old Dominion University researching deep learning, computer vision, NLP, trustworthy AI and applied machine learning.">
+<meta name="author" content="Omid Ghadami">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://omidghadami95.github.io/homepage/">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Omid">
+<meta property="profile:last_name" content="Ghadami">
+<meta property="og:url" content="https://omidghadami95.github.io/homepage/">
+<meta property="og:title" content="Omid Ghadami | AI Researcher at Old Dominion University">
+<meta property="og:description" content="Explore Omid Ghadami’s work in deep learning, computer vision, NLP, trustworthy AI and applied machine learning, with publications, code and a neural playground.">
+<meta property="og:image" content="https://omidghadami95.github.io/homepage/assets/neural-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Omid Ghadami, AI researcher at Old Dominion University">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Omid Ghadami | AI Researcher at Old Dominion University">
+<meta name="twitter:description" content="Research, publications and code on deep learning, computer vision, NLP, trustworthy AI and applied machine learning.">
+<meta name="twitter:image" content="https://omidghadami95.github.io/homepage/assets/neural-preview.jpg">
+<meta name="twitter:image:alt" content="Omid Ghadami, AI researcher at Old Dominion University">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://omidghadami95.github.io/homepage/#profile",
+  "url": "https://omidghadami95.github.io/homepage/",
+  "inLanguage": "en",
+  "name": "Omid Ghadami | AI Researcher at Old Dominion University",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://omidghadami95.github.io/homepage/#omid-ghadami",
+    "name": "Omid Ghadami",
+    "givenName": "Omid",
+    "alternateName": ["O. Ghadami", "امید قدمی"],
+    "familyName": "Ghadami",
+    "url": "https://omidghadami95.github.io/homepage/",
+    "image": "https://omidghadami95.github.io/homepage/assets/omid-ghadami.webp",
+    "jobTitle": "PhD Student in Electrical and Computer Engineering",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Old Dominion University",
+      "url": "https://www.odu.edu/"
+    },
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "Indiana University Indianapolis"},
+      {"@type": "CollegeOrUniversity", "name": "University of Science and Culture"},
+      {"@type": "CollegeOrUniversity", "name": "Islamic Azad University, North Tehran Branch"}
+    ],
+    "knowsAbout": ["Deep Learning", "Computer Vision", "NLP", "Trustworthy AI", "Applied Machine Learning"],
+    "sameAs": [
+      "https://scholar.google.com/citations?hl=en&user=BzxHbp8AAAAJ",
+      "https://github.com/OmidGhadami95",
+      "https://www.linkedin.com/in/omid-ghadami"
+    ]
+  },
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Estimating the Risk of Depression and Care Burden among Dementia Caregivers: A Feasibility Study",
+      "url": "https://doi.org/10.1109/BHI67747.2025.11269499",
+      "datePublished": "2025"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "A Scalable Method for Real-Time Facial Emotion Recognition using an Artificial Neural Network and Polynomial Equation",
+      "url": "https://doi.org/10.22133/ijwr.2024.459595.1224",
+      "datePublished": "2024"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Scalable Real-time Emotion Recognition using EfficientNetV2 and Resolution Scaling",
+      "url": "https://doi.org/10.1109/ICWR61162.2024.10533360",
+      "datePublished": "2024"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Low-Dose CT Image Denoising based on EfficientNetV2 and Wasserstein GAN",
+      "url": "https://doi.org/10.1109/ICWR61162.2024.10533377",
+      "datePublished": "2024"
+    }
+  ]
+}
+</script>
+<link rel="preload" as="font" href="../assets/fonts/roman.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="../assets/fonts/dm.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>
+(() => {
+  const chosen=new URLSearchParams(location.search).get('design');
+  const design=['studio','folio','prism'].includes(chosen)?chosen:'studio';
+  const root=document.documentElement;
+  root.dataset.design=design;
+  let theme=design==='prism'?'dark':'light';
+  try { theme=localStorage.getItem('og-preview-'+design)||theme; } catch {}
+  root.dataset.theme=theme;
+})();
+</script>
+<script defer src="site.js"></script>
+<script defer src="signal.js"></script>
+<link rel="stylesheet" href="../assets/lab.css?v=3">
+<script defer src="../assets/core.js"></script>
+<script defer src="../assets/plot.js"></script>
+<script defer src="../assets/network.js"></script>
+<script defer src="../assets/lab.js"></script>
+<script defer src="../assets/draw.js"></script>
+<link rel="stylesheet" href="../assets/experiment.css">
+<script defer src="../assets/experiment.js"></script>
+<noscript><style>
+  .actions #theme,canvas[data-art],.play-link,#playground{display:none!important}
+  .topics article{display:block}
+  .hero{display:block}
+  .intro p{max-width:720px}
+</style></noscript>
+<link rel="stylesheet" href="folio.css">
+<link rel="stylesheet" href="prism.css">
+<script defer src="prism.js"></script>
+</head>
+<body>
+<canvas id="signal-scene" aria-hidden="true" hidden></canvas>
+<canvas id="signal-live" aria-hidden="true" hidden></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="shell bar">
+    <a class="mark" href="#about-me" aria-label="Omid Ghadami, home">OG<span>.</span></a>
+    <nav aria-label="Main" id="nav">
+      <a href="#about-me">About</a>
+      <a href="#research">Research</a>
+      <a href="#publication-records"><span class="wide-label">Publications</span><span class="short-label">Papers</span></a>
+      <a href="#selective-projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <button type="button" id="motion" aria-label="Pause background animation" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.45" fill="none"/>
+          <path class="still" d="M8.6 8h2.2v8H8.6zm4.6 0h2.2v8h-2.2z"/>
+          <path class="animate" d="M9.5 7.6 16.5 12l-7 4.4Z"/>
+        </svg>
+      </button>
+      <button type="button" id="theme" aria-label="Switch to dark mode"><i class="bi bi-moon" aria-hidden="true"></i></button>
+      <button type="button" class="play-link" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>Playground</button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section id="about-me" aria-labelledby="name">
+  <div class="shell hero">
+    <div class="intro">
+      <div class="identity">
+        <img src="../assets/omid-ghadami.webp" width="88" height="88" fetchpriority="high" alt="Omid Ghadami">
+        <div><div class="eyebrow">AI Researcher</div>
+        <div class="place">Norfolk, Virginia</div></div>
+      </div>
+      <h1 id="name">Omid <em>Ghadami</em><span>.</span></h1>
+      <p>I’m a Ph.D. student in Electrical and Computer Engineering at <a href="https://www.odu.edu/ece">Old Dominion University</a>.</p>
+      <p>I study how models respond when evidence is missing or unreliable.</p>
+      <div class="interests">
+        <h2 id="interest-title">Research interests</h2>
+        <ul aria-labelledby="interest-title" role="list">
+          <li>Deep Learning</li>
+          <li>Computer Vision</li>
+          <li><abbr title="Natural language processing">NLP</abbr></li>
+          <li>Trustworthy AI</li>
+          <li>Applied Machine Learning</li>
+        </ul>
+      </div>
+      <div class="profiles">
+        <a href="mailto:oghad001@odu.edu"><i class="bi bi-envelope" aria-hidden="true"></i>Email</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=BzxHbp8AAAAJ"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i>Scholar</a>
+        <a href="https://github.com/OmidGhadami95"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+        <a href="https://www.linkedin.com/in/omid-ghadami"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      </div>
+    </div>
+    <figure class="volume" hidden aria-label="Interactive three-dimensional neural network illustration">
+      <canvas id="volume-art" tabindex="0" role="img" aria-label="Rotatable model. Drag or use the arrow keys to rotate."></canvas>
+      <figcaption>
+        <span class="rotate-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 14c-6-4 0-8 7-8s13 4 7 8c-3 2-8 3-13 1m4-3-4 3 4 4"/></svg>Drag to rotate</span>
+        <div class="views" role="group" aria-label="Model geometry">
+          <button aria-pressed="true">Network</button>
+          <button aria-pressed="false">Surface</button>
+          <button aria-pressed="false">Orbit</button>
+        </div>
+      </figcaption>
+    </figure>
+    <div id="playground">
+      <div id="lab" role="region" aria-labelledby="lab-title">
+        <div class="lab-head">
+          <h2 id="lab-title">Neural playground</h2>
+          <button id="help" class="icon" aria-label="How to play" title="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.85c-.75.35-1 1-1 2M12 17h.01"/></svg>
+          </button>
+          <div id="datasets" role="group" aria-label="Dataset">
+            <button data-set="spiral" aria-pressed="true">Spiral</button>
+            <button data-set="rings" aria-pressed="false">Rings</button>
+            <button data-set="moons" aria-pressed="false">Moons</button>
+            <button data-set="xor" aria-pressed="false">XOR</button>
+          </div>
+          <button class="icon" id="expand" aria-label="Expand playground" title="Expand playground" aria-haspopup="dialog"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+        </div>
+        <div class="lab-hints" aria-hidden="true">
+          <span>Tap a neuron to mute it</span><span id="dot-count">96 training dots</span>
+        </div>
+        <div class="instruments">
+          <div class="brain">
+            <div id="units" role="group" aria-label="Mute one neuron at a time"></div>
+            <canvas id="network" role="img" aria-label="Two inputs feed two hidden layers and one output"></canvas>
+          </div>
+          <div class="field">
+            <canvas id="map" tabindex="0" role="button" aria-label="Add a point to the prediction map" aria-describedby="keytip"></canvas>
+            <span id="prediction" hidden></span>
+            <span class="sr-only" id="keytip">Arrow keys move a probe. Enter or Space places a dot in the selected color. Escape hides the probe.</span>
+          </div>
+          <div class="layers">
+            <div class="stepper" role="group" aria-label="First hidden layer">
+              <span>L1</span><button data-layer="0" data-inc="-1" aria-label="Remove neuron from first layer">−</button>
+              <b id="n0">5</b>
+              <button data-layer="0" data-inc="1" aria-label="Add neuron to first layer">+</button>
+            </div>
+            <div class="stepper" role="group" aria-label="Second hidden layer">
+              <span>L2</span><button data-layer="1" data-inc="-1" aria-label="Remove neuron from second layer">−</button>
+              <b id="n1">4</b>
+              <button data-layer="1" data-inc="1" aria-label="Add neuron to second layer">+</button>
+            </div>
+          </div>
+          <div class="brush" role="group" aria-label="Add training examples to the map">
+            <span>Add dots</span>
+            <button data-color="0" aria-pressed="true" aria-label="Blue dots"></button>
+            <button data-color="1" aria-pressed="false" aria-label="Orange dots"></button>
+            <button class="icon" id="undo" disabled aria-label="Undo last dot" title="Undo last dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-5 5 5 5M3 8h12a6 6 0 0 1 0 12H9"/></svg></button>
+          </div>
+        </div>
+        <div class="training">
+          <div class="transport">
+            <button id="run">
+              <svg class="go-train" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>
+              <svg class="pause-train" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg>
+              <span>Train</span>
+            </button>
+            <button class="icon" id="step" title="Train one epoch" aria-label="Train one epoch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 15 12 5 19Z M19 5V19"/></svg></button>
+            <button class="icon" id="rewind" aria-label="Reset to epoch zero" title="Reset to epoch zero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 6"/></svg></button>
+          </div>
+          <label class="timeline"><span>Epoch <b id="epoch">80</b></span><input type="range" aria-label="Training epoch" id="seek" value="80" min="0" max="200" step="1"></label>
+          <dl class="readouts">
+            <div><dt>Loss</dt><dd id="loss">—</dd></div>
+            <div><dt><span>Training </span>accuracy</dt><dd id="accuracy">—</dd></div>
+          </dl>
+        </div>
+        <div class="challenge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5m-5 1h10"/></svg>
+          <span id="goal">Get 100% accuracy with 8 hidden neurons or fewer.</span>
+          <button id="unmute" hidden>Restore</button>
+          <button id="restore" hidden>Clear dots</button>
+        </div>
+        <div id="announcement" class="sr-only" role="status"></div>
+      </div>
+    </div>
+    <dialog id="studio" aria-label="Neural playground"></dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <button aria-label="Close instructions" class="icon"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <h2 id="guide-title">How to play</h2>
+      <p>Can you make every dot match its background? Blue and orange dots are training examples. The shaded map shows the network’s predictions. Pale areas mean it’s close to a 50/50 guess.</p>
+      <h3>Change the network</h3>
+      <p>Use + and − to change the number of neurons in either hidden layer. Each circle shows one neuron’s response across the map. Orange connections have positive weights and blue ones have negative weights.</p>
+      <p>Tap a hidden neuron to silence it. Watch how the predictions change with the same trained weights. Tap it again to restore it. Training or editing the data also restores it.</p>
+      <h3>Watch it learn</h3>
+      <p>Press Train or drag the epoch slider. One epoch uses every dot once. Loss measures prediction error. Accuracy is the share of training dots classified correctly.</p>
+      <h3>Try a different problem</h3>
+      <p>Switch datasets or choose a color and tap the map to add dots. Each change retrains the network from the same seed to the current epoch. Changing datasets clears added dots.</p>
+      <p>Use the arrow keys on the map to explore predictions and Enter to add a dot. Reset rewinds training to epoch zero.</p>
+    </dialog>
+  </div>
+  </section>
+  <section class="band" id="research" aria-labelledby="focus-title">
+    <div class="shell">
+    <div class="section-head"><h2 id="focus-title">Research focus</h2><a class="more" href="#selective-projects">Explore projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
+    <div class="topics">
+      <article>
+        <canvas data-art="trust" aria-hidden="true"></canvas>
+        <h3>Trustworthy AI</h3>
+        <p>Can we trust a model’s confidence when its answers change? I study uncertainty, temporal robustness and how language models respond to adversarial prompts.</p>
+      </article>
+      <article>
+        <canvas data-art="language" aria-hidden="true"></canvas>
+        <h3>Natural language processing</h3>
+        <p>I use text to study caregiver well-being and test when language models need to look up evidence to verify scientific claims.</p>
+      </article>
+      <article>
+        <canvas data-art="vision" aria-hidden="true"></canvas>
+        <h3>Computer vision</h3>
+        <p>In a faded engineering drawing, a single broken line can change what connects to what. I develop segmentation methods to preserve those connections.</p>
+      </article>
+    </div>
+    </div>
+  </section>
+  <section id="publication-records" class="band" aria-labelledby="pub-title">
+    <div class="shell">
+    <div class="section-head">
+      <h2 id="pub-title">Publications</h2>
+      <a class="more" href="https://scholar.google.com/citations?hl=en&amp;user=BzxHbp8AAAAJ">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="filters" role="group" aria-label="Filter publications by field" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="nlp" aria-pressed="false">NLP</button>
+      <button type="button" data-filter="vision" aria-pressed="false">Computer vision</button>
+      <button type="button" data-filter="health" aria-pressed="false">Healthcare</button>
+    </div>
+    <div role="status" class="sr-only" id="count"></div>
+    <article class="paper" data-topics="nlp health">
+      <div class="meta">2025 <span>IEEE EMBS BHI</span></div>
+      <div>
+        <h3><a href="https://doi.org/10.1109/BHI67747.2025.11269499">Estimating the Risk of Depression and Care Burden among Dementia Caregivers: A Feasibility Study</a></h3>
+        <p>In our study of 65 caregivers, combining narratives and demographics gave the best estimate of depression risk (F1 of 0.74). Demographics alone worked best for care burden (F1 of 0.78).</p>
+        <div class="byline">Omid Ghadami et al. <a class="link" href="https://openreview.net/pdf?id=gBVEXkdHlp">Open manuscript <i class="bi bi-filetype-pdf" aria-hidden="true"></i></a></div>
+      </div>
+      <a class="go" href="https://doi.org/10.1109/BHI67747.2025.11269499" aria-label="Caregiver feasibility study DOI"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </article>
+    <article class="paper" data-topics="vision">
+      <div class="meta">2024 <span>International Journal of Web Research</span></div>
+      <div>
+        <h3><a href="https://doi.org/10.22133/ijwr.2024.459595.1224">A Scalable Method for Real-Time Facial Emotion Recognition using an Artificial Neural Network and Polynomial Equation</a></h3>
+        <p>How large an image can a device process in real time? We modeled inference time to select an input resolution for the hardware at hand.</p>
+        <div class="byline">Omid Ghadami and Alireza Rezvanian</div>
+      </div>
+      <a class="go" href="https://doi.org/10.22133/ijwr.2024.459595.1224" aria-label="Scalable facial emotion recognition journal article DOI"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </article>
+    <article class="paper" data-topics="vision">
+      <div class="meta">2024 <span>IEEE ICWR</span></div>
+      <div>
+        <h3><a href="https://doi.org/10.1109/ICWR61162.2024.10533360">Scalable Real-time Emotion Recognition using EfficientNetV2 and Resolution Scaling</a></h3>
+        <p>We tested how reducing image resolution changes classification accuracy and inference time for facial expression recognition.</p>
+        <div class="byline">Omid Ghadami, Alireza Rezvanian and Saeed Shakuri</div>
+      </div>
+      <a class="go" href="https://doi.org/10.1109/ICWR61162.2024.10533360" aria-label="Resolution scaling paper DOI"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </article>
+    <article class="paper" data-topics="health vision">
+      <div class="meta">2024 <span>IEEE ICWR</span></div>
+      <div>
+        <h3><a href="https://doi.org/10.1109/ICWR61162.2024.10533377">Low-Dose CT Image Denoising based on EfficientNetV2 and Wasserstein GAN</a></h3>
+        <p>We combined EfficientNetV2 with a Wasserstein generative adversarial network to reduce noise in low-dose CT scans.</p>
+        <div class="byline">Mohammad Hojjat, Mohammad Javad Shayegan and Omid Ghadami</div>
+      </div>
+      <a class="go" href="https://doi.org/10.1109/ICWR61162.2024.10533377" aria-label="Low-dose CT paper DOI"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </article>
+    <aside class="submission" data-topics="vision">
+      <div class="meta">Manuscript <span>Submitted Jan 2026</span></div>
+      <div>Real-time facial emotion recognition on smartphones using EfficientNetV2 and quantization-aware training<div class="byline">Submitted to Multimedia Tools and Applications</div></div>
+    </aside>
+    </div>
+  </section>
+  <section class="band" id="selective-projects" aria-labelledby="proj-title">
+    <div class="shell">
+    <div class="section-head"><h2 id="proj-title">Selected projects</h2><a class="more" href="https://github.com/OmidGhadami95">All on GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+<article class="sf-panel" aria-labelledby="sf-title">
+  <div class="sf-story">
+    <h3 id="sf-title">When should a language model retrieve evidence?</h3>
+    <p>I tested three retrieval strategies on 300 scientific claims from SciFact. With the confidence gate, Qwen2.5-7B-Instruct retrieves evidence only when its top label score falls below 0.995.</p>
+    <p class="sf-insight">Compared with always retrieving, the gate cut searches by 55.7%, but macro-F1 fell from 0.668 to 0.546. Random selection at the same search budget averaged 0.535.</p>
+    <a href="https://github.com/OmidGhadami95/active-rag-scifact">Code and report <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="sf-chart">
+    <fieldset class="sf-policies" hidden>
+      <legend class="sf-sr">When to retrieve evidence</legend>
+      <label><input class="sf-sr" name="sf-policy" type="radio" value="never"><span>Never</span></label>
+      <label><input class="sf-sr" name="sf-policy" type="radio" value="gate" checked><span>Confidence gate</span></label>
+      <label><input class="sf-sr" name="sf-policy" type="radio" value="always"><span>Always</span></label>
+    </fieldset>
+    <div class="sf-dots" hidden aria-hidden="true"></div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="sf-caption"><span class="sf-sr" data-sf-policy>Confidence gate. </span><strong data-sf-count>133</strong> of 300 claims used retrieval</p>
+      <dl class="sf-stats">
+        <div><dt>Accuracy</dt><dd data-sf-accuracy>56.0%</dd></div>
+        <div><dt>Macro-F1</dt><dd data-sf-f1>0.546</dd></div>
+        <div><dt>Time / claim</dt><dd data-sf-time>0.502 s</dd></div>
+      </dl>
+      <p class="timing">Time per claim is the mean across three 30-claim timing runs.</p>
+    </div>
+  </div>
+</article>
+    <div class="project-list">
+    <a href="https://github.com/OmidGhadami95/EfficientNetV2_Quantization_CK">
+      <h3>Facial expression recognition on mobile devices</h3>
+      <p>I compared quantization during and after training to run EfficientNetV2 on a phone. My broader study covered CK+, FER2013 and KDEF.</p>
+      <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+    </a>
+    <a href="https://github.com/OmidGhadami95/Geolife-OutlierDetection-TMD">
+      <h3>Transport mode detection</h3>
+      <p>I studied travel modes in GeoLife and SHL. In the GeoLife data, I used z-scores and interquartile ranges to flag unusual GPS traces.</p>
+      <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+    </a>
+    <a href="https://github.com/OmidGhadami95/EfficientNetV2B0---PlantVillage">
+      <h3>Plant disease classification</h3>
+      <p>I adapted a pretrained EfficientNetV2-B0 network to classify leaf photographs into seven categories in the PlantVillage dataset.</p>
+      <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
+    </a>
+    </div>
+    </div>
+  </section>
+  <section id="experience" class="band" aria-labelledby="academic-title">
+    <div class="shell">
+    <div class="section-head">
+      <h2 id="academic-title">Academic experience</h2>
+      <img class="desk" src="../assets/at-work.webp" width="132" height="108" loading="lazy" alt="Omid Ghadami at his desk">
+    </div>
+    <div class="track" id="education">
+      <h3>Education</h3>
+      <div>
+        <article><span class="date">2026 – Present</span><h4>Ph.D. in Electrical and Computer Engineering</h4>
+          <p>Old Dominion University · Norfolk, Virginia</p>
+          <p>Advisor <a class="link" href="https://fs.wp.odu.edu/jli/">Dr. Jiang Li</a></p>
+        </article>
+        <article><span class="date">2024 – 2026</span><h4>M.S. in Computer Science</h4>
+          <p>Indiana University Indianapolis · Indianapolis, Indiana</p>
+          <p>GPA 3.64/4.00</p>
+          <details><summary>Graduate coursework</summary>
+            <p>Machine learning, natural language processing, deep learning, algorithm design and analysis, data visualization and data mining.</p>
+          </details>
+        </article>
+        <article><span class="date">2019 – 2023</span><h4>M.Sc. in Software Engineering</h4>
+          <p>University of Science and Culture · Tehran, Iran</p>
+          <p>Ranked first of 28 students · GPA 4.00/4.00 (18.83/20)</p>
+          <p>Advisor <a class="link" href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&amp;hl=en">Dr. Alireza Rezvanian</a></p>
+          <details><summary>Thesis</summary><p>Real-time facial emotion recognition using EfficientNetV2, advised by <a class="link" href="https://scholar.google.com/citations?user=1Sln9i0AAAAJ&amp;hl=en">Dr. Alireza Rezvanian</a>.</p></details>
+        </article>
+        <article><span class="date">2013 – 2019</span><h4>B.Sc. in Information Technology Engineering</h4>
+          <p>Islamic Azad University, North Tehran Branch · Tehran, Iran</p>
+          <details><summary>Thesis</summary><p>I built a university course registration interface using Java and SQLite.</p></details>
+        </article>
+      </div>
+    </div>
+    <div class="track" id="selective-research-presentation-and-teaching-experiences">
+      <h3>Research &amp; teaching</h3>
+      <div>
+        <article><span class="date">2026 – Present</span><h4>Research Assistant · Old Dominion University</h4>
+          <p>I work on document understanding and thin-line segmentation in degraded technical drawings. I’m investigating how to recover faint structures without joining unrelated lines.</p></article>
+        <article><span class="date">2025 – 2026</span><h4>Research Assistant · Indiana University Indianapolis</h4>
+          <p>I compared language models and conventional classifiers on dementia caregivers’ narratives. To evaluate how well they generalized, I held out one caregiver at a time.</p></article>
+        <article><span class="date">Fall 2024</span><h4>Teaching Assistant · Graduate computer vision</h4>
+          <p>Indiana University Indianapolis. I held office hours and graded assignments and exams.</p></article>
+        <article><span class="date">Fall 2023</span><h4>Teaching Assistant · Undergraduate machine learning</h4>
+          <p>University of Science and Culture. I graded coursework and exams.</p></article>
+      </div>
+    </div>
+    <div class="track" id="awards--honors">
+      <h3>Honors</h3>
+      <div>
+        <article><span class="date">Oct 2025</span><h4>NSF/EMBS/Google NextGen Scholar Recognition</h4><p>IEEE EMBS International Conference on Biomedical and Health Informatics, Atlanta.</p></article>
+        <article><span class="date">2024</span><h4>Outstanding Student Researcher · National Medal</h4><p>University of Science and Culture, Tehran.</p></article>
+        <article><span class="date">Apr 2024</span><h4>Honorary Diploma for Outstanding Research</h4><p><a class="link" href="https://teias.institute/frontiers-2024/">Frontiers in Computer and Data Sciences</a>, Khatam University, Tehran.</p></article>
+      </div>
+    </div>
+    <details class="extra"><summary>Talks &amp; academic service</summary>
+      <ul>
+        <li><strong>IEEE EMBS BHI 2025, Atlanta.</strong> I presented our feasibility study on depression risk and care burden among dementia caregivers.</li>
+        <li><strong>IEEE ICWR 2024, Tehran.</strong> I presented our work on resolution scaling and taught a tutorial on running facial expression models on smartphones. The tutorial covered EfficientNetV2, TensorFlow Lite and inference times below 40 milliseconds.</li>
+        <li><strong>Frontiers in Computer and Data Sciences 2024, Tehran.</strong> I presented a short paper on low-latency smartphone inference using convolutional networks and INT8 quantization-aware training.</li>
+        <li><strong>Peer review, 2024–2026.</strong> The Journal of Engineering, Wiley.</li>
+      </ul>
+    </details>
+    <details id="skills" class="extra"><summary>Methods &amp; tools</summary>
+      <ul>
+        <li><strong>Machine learning</strong> · PyTorch, TensorFlow, TensorFlow Lite, Hugging Face Transformers, spaCy, scikit-learn.</li>
+        <li><strong>Data and development</strong> · Python, NumPy, pandas, Matplotlib, SQLite, Git.</li>
+        <li><strong>Research</strong> · LaTeX, Mendeley, Zotero, academic writing and peer review.</li>
+      </ul>
+    </details>
+    <details id="certificates" class="extra"><summary>Certificates</summary>
+      <ul>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/professional-cert/CBHPLA3BDCCA">DeepLearning.AI TensorFlow Developer Professional Certificate</a> · Aug 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/7VNS7JRZPM3A">Natural Language Processing in TensorFlow</a> · Aug 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/PQBGT7FLGRFQ">Sequences, Time Series and Prediction</a> · Jul 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/M6QK4QRUERU2">Data Collection and Processing with Python</a> · Feb 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/L8XQRMPKCVMM">Python Functions, Files, and Dictionaries</a> · Feb 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/QXADNQJX2YMH">Programming for Everybody (Getting Started with Python)</a> · Jan 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/CHLY7LLKMA2G">Python Data Structures</a> · Jan 2022</li>
+        <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/PK6DW9AJYVXU">Convolutional Neural Networks in TensorFlow</a> · Nov 2021</li>
+      </ul>
+    </details>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="shell">
+    <div class="section-head">
+      <h2>Get in <em>touch</em></h2>
+      <a href="#about-me" class="back">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </div>
+    <p>Interested in a paper, the code or a research collaboration?</p>
+    <div class="address"><a href="mailto:oghad001@odu.edu">oghad001@odu.edu</a>
+      <button type="button" id="copy" hidden aria-label="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button>
+      <span id="copied" role="status"></span>
+    </div>
+    <div class="end">
+      <span>© Omid Ghadami · Norfolk, Virginia</span>
+      <div><a href="https://scholar.google.com/citations?hl=en&amp;user=BzxHbp8AAAAJ">Google Scholar</a><a href="https://github.com/OmidGhadami95">GitHub</a><a href="https://www.linkedin.com/in/omid-ghadami">LinkedIn</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
