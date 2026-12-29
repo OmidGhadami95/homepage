@@ -182,3 +182,31 @@ html:has(dialog[open]){overflow:hidden}
  #studio .lab-head{padding-block:5px}
  #studio #datasets{margin-top:0}
 }
+@container(max-width:270px) {
+  #playground .instruments{padding-inline:5px;column-gap:3px}
+  #lab .training{grid-template-columns:1fr;justify-items:stretch}
+  #lab .transport,#lab .readouts{justify-content:space-around}
+  #lab #seek{min-width:0}
+}
+@media(min-width:480px) and (max-width:585px) and (max-height:510px) {
+  #studio{width:96vw;max-height:98dvh}
+  #studio #lab{--pad:10px}
+  #studio .lab-head{padding-block:4px;flex-wrap:nowrap}
+  #studio #datasets{order:0;width:auto;margin:0 0 0 auto}
+  #studio #datasets button{padding:6px 5px;font-size:12px}
+  #studio #expand{margin-left:0}
+  #studio #lab .instruments{grid-template-columns:1.3fr 1fr;padding:3px 14px;gap:3px 12px;width:min(100%,135dvh);margin:auto}
+  #studio #lab .brain{height:auto}
+  #studio #lab .field{width:min(100%,max(116px,calc(98dvh - 192px)))}
+  #studio #lab .layers{grid-row:auto}
+  #studio #lab .stepper span{display:none}
+  #studio .training{display:flex;gap:2cqi;padding-block:6px}
+  #studio .timeline{display:grid;gap:0}
+  #studio #lab .challenge{min-height:31px;padding-block:4px}
+}
+@media(max-width:479px) and (max-height:610px) {
+  #studio #lab .brain{height:116px}
+  #studio #lab .field{width:140px}
+  #studio #lab .training{padding-block:4px;row-gap:4px}
+  #studio #lab .challenge{min-height:32px;padding-block:3px}
+}

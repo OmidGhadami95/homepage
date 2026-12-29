@@ -3,6 +3,7 @@ const nav = document.querySelector('#nav');
 const theme = document.querySelector('#theme');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#12151b' : '#fafaf7';
   theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   theme.firstElementChild.className = dark ? 'bi bi-sun' : 'bi bi-moon';
 }

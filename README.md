@@ -2,11 +2,19 @@
 
 [Academic homepage](https://omidghadami95.github.io/homepage/) · Ph.D. student in Electrical and Computer Engineering at Old Dominion University.
 
-Research in trustworthy AI, natural language processing, computer vision and healthcare.
+Research interests on [Google Scholar](https://scholar.google.com/citations?hl=en&user=BzxHbp8AAAAJ) include Deep Learning, Computer Vision, NLP, Trustworthy AI and Applied Machine Learning.
 
 ## Running the site
 
 Serve the repository root with `python3 -m http.server 8000` and visit http://localhost:8000/. GitHub Pages serves the static files directly. All dependencies are local, including the fonts and their licenses in `assets/fonts/`. The site stores only the theme preference. Training data and user-added points stay in the browser.
+
+## Scroll artwork
+
+The background in `assets/signal.js` follows one drawing from a lens to a stack of feature maps, attention links, a neural network, a folded surface and the OG monogram. The curves illustrate the research themes. The separate playground runs the trainable model.
+
+The drawing uses Canvas 2D. Its geometry comes from the actual section positions, so filtering papers or opening the thesis changes the scroll distances. A low-resolution mask keeps strokes away from text and controls. When adding an interactive panel, include its selector in `masks()` if text runs across the drawing.
+
+Scrolling schedules one frame at a time. The drawing stops when the reader stops scrolling. Reduced motion, forced colors, printing and disabled JavaScript all leave the static page intact. The chapter progression takes inspiration from [Scrollama](https://github.com/russellsamora/scrollama) and the shape transitions from [Cinematic Hero](https://github.com/mstyli04/cinematic-hero). The artwork and renderer are original and require no external scripts.
 
 ## Neural playground
 
@@ -23,6 +31,8 @@ The SciFact comparison in `assets/experiment.js` replays 300 recorded decisions 
 
 ## Before release
 
-Keep the visible academic record and structured data in `index.html` synchronized. Use relative local paths. If the domain changes, update the canonical URL, structured data, social metadata and sitemap together.
+When editing interests, keep the ordered labels in `.interests` and the JSON-LD `knowsAbout` array in `index.html` synchronized with the Scholar profile. Update the search and social descriptions as well. Use relative local paths. If the domain changes, update the canonical URL, structured data, social metadata and sitemap together.
 
 Check navigation, keyboard access, mobile layouts, both themes and static content without JavaScript. Verify the four publication DOIs and the SciFact policy counts of 0, 133 and 300. In the playground, check that rewind and replay reproduce the same values, silencing and restoring one neuron preserves training state, and custom dots can be undone.
+
+At narrow widths, check that the six navigation links remain visible in both orientations. Scroll in both directions with the thesis open and a publication filter active. The monogram should resolve at Contact and the lens should return at About. Toggle motion preferences while the page is open and confirm that the scene disappears and resumes at the current position.
