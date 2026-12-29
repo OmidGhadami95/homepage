@@ -1,10 +1,11 @@
-// Drop the old preview version tag without reloading or losing a section link.
+// Keep shared URLs clean without reloading or losing a section link.
 if (location.search) {
   const url = new URL(location.href);
-  if (url.searchParams.get('v') === 'clean3') {
-    url.searchParams.delete('v', 'clean3');
-    history.replaceState(history.state, '', url);
+  for (const key of [...url.searchParams.keys()]) {
+    if (key.startsWith('utm_')) url.searchParams.delete(key);
   }
+  if (url.searchParams.get('v') === 'clean3') url.searchParams.delete('v', 'clean3');
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
 }
 
 const root = document.documentElement;
