@@ -232,3 +232,22 @@ details[open]>summary:after{content:"\f63b"}
  #contact{padding-top:40px}
  .end{font-size:13px}
 }
+.timing{font-size:13px;line-height:1.5;color:var(--muted);margin-top:14px;text-align:center}
+#main:focus{outline:none}
+@media (max-width:840px){
+ #nav.open a{width:100%}
+ #nav.open a[aria-current]:after{width:32px}
+}
+@media print{
+ :root,[data-theme=dark]{--paper:white;--ink:black;--muted:#454545;--blue:#1533a6;--text:black}
+ header,.portrait,.more,.filters,.go,.sf-policies,.back,#copy,canvas[data-art]{display:none!important}
+ .shell{width:100%}
+ .band,.hero,#contact{padding:18pt 0;min-height:0}
+ .hero,.topics article,.sf-panel{display:block}
+ .topics{margin-top:12pt}
+ .paper:not([hidden]),.submission:not([hidden]){grid-template-columns:22% 1fr}
+ .paper,.project-list a,.track article,.sf-panel,.topics article{break-inside:avoid}
+ #contact{background:white;color:black}
+ .sf-chart{margin:15pt auto}
+ .sf-dots{print-color-adjust:exact}
+}

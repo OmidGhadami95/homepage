@@ -39,6 +39,7 @@
     "@id": "https://omidghadami95.github.io/homepage/#omid-ghadami",
     "name": "Omid Ghadami",
     "givenName": "Omid",
+    "alternateName": ["O. Ghadami", "امید قدمی"],
     "familyName": "Ghadami",
     "url": "https://omidghadami95.github.io/homepage/",
     "image": "https://omidghadami95.github.io/homepage/assets/omid-ghadami.jpg",
@@ -53,7 +54,7 @@
       {"@type": "CollegeOrUniversity", "name": "University of Science and Culture"},
       {"@type": "CollegeOrUniversity", "name": "Islamic Azad University, North Tehran Branch"}
     ],
-    "knowsAbout": ["Trustworthy AI", "Natural language processing", "Computer vision", "Machine learning for healthcare"],
+    "knowsAbout": ["Trustworthy AI", "Natural language processing", "Computer vision", "Machine learning for healthcare", "Temporal robustness", "Deep learning"],
     "sameAs": [
       "https://scholar.google.com/citations?hl=en&user=BzxHbp8AAAAJ",
       "https://github.com/OmidGhadami95",
@@ -97,6 +98,21 @@
 <script defer src="assets/draw.js"></script>
 <link rel="stylesheet" href="assets/experiment.css">
 <script defer src="assets/experiment.js"></script>
+<noscript>
+  <style>
+    .actions #menu,.actions #theme,canvas[data-art]{display:none!important}
+    .topics article{display:block}
+    @media(max-width:840px){
+      header{position:static}
+      .bar{height:auto;min-height:var(--header);flex-wrap:wrap;padding-top:14px}
+      #nav{display:flex;position:static;flex-wrap:wrap;order:3;width:100%;padding:6px 0;gap:0 18px;border:0;box-shadow:none}
+      #nav a{padding-block:8px}
+      #nav a[aria-current]{color:inherit}
+      #nav a:after{display:none}
+      :root{scroll-padding-top:0}
+    }
+  </style>
+</noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -104,7 +120,7 @@
   <div class="shell bar">
     <a class="mark" href="#about-me" aria-label="Omid Ghadami, home">OG<span>.</span></a>
     <nav aria-label="Main" id="nav">
-      <a href="#about-me" aria-current="location">About</a>
+      <a href="#about-me">About</a>
       <a href="#research">Research</a>
       <a href="#publication-records">Publications</a>
       <a href="#selective-projects">Projects</a>
@@ -118,7 +134,7 @@
     </div>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="shell hero" id="about-me" aria-labelledby="name">
     <div class="intro">
       <div class="eyebrow"><b aria-hidden="true"></b> AI Researcher &nbsp; / &nbsp; Ph.D. Student</div>
@@ -132,7 +148,11 @@
         <a href="https://www.linkedin.com/in/omid-ghadami"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
       </div>
     </div>
-    <figure class="portrait"><img src="assets/omid-ghadami.jpg" width="824" height="800" fetchpriority="high" alt="Omid Ghadami"><canvas width="1220" height="1020" aria-hidden="true"></canvas><input hidden type="range" min="0" max="100" value="60" aria-label="Portrait photo coverage" title="Drag to compare the photograph and halftone"><span class="grip" aria-hidden="true"><i class="bi bi-arrows"></i></span></figure>
+    <figure class="portrait"><img src="assets/omid-ghadami.jpg" width="824" height="800" fetchpriority="high" alt="Omid Ghadami">
+      <canvas width="1220" height="1020" aria-hidden="true"></canvas>
+      <input hidden type="range" min="0" max="100" value="60" aria-label="Portrait photo coverage" title="Drag to compare the photograph and halftone">
+      <span class="grip" aria-hidden="true"><i class="bi bi-arrows"></i></span>
+    </figure>
   </section>
   <section class="shell band" id="research" aria-labelledby="focus-title">
     <div class="section-head"><h2 id="focus-title">Research focus</h2><a class="more" href="#selective-projects">Explore projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
@@ -170,7 +190,7 @@
       <div class="meta">2025 <span>IEEE EMBS BHI</span></div>
       <div>
         <h3><a href="https://doi.org/10.1109/BHI67747.2025.11269499">Estimating the Risk of Depression and Care Burden among Dementia Caregivers: A Feasibility Study</a></h3>
-        <p>In a study of 65 caregivers, I found that adding narratives to demographic data helped estimate depression risk. For care burden, demographics alone performed best.</p>
+        <p>In our study of 65 caregivers, combining narratives and demographics gave the best estimate of depression risk (F1 of 0.74). Demographics alone worked best for care burden (F1 of 0.78).</p>
         <div class="byline">Omid Ghadami et al. <a class="link" href="https://openreview.net/pdf?id=gBVEXkdHlp">Open manuscript <i class="bi bi-filetype-pdf" aria-hidden="true"></i></a></div>
       </div>
       <a class="go" href="https://doi.org/10.1109/BHI67747.2025.11269499" aria-label="Caregiver feasibility study DOI"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
@@ -204,7 +224,7 @@
     </article>
     <aside class="submission" data-topics="vision">
       <div class="meta">Manuscript <span>Submitted Jan 2026</span></div>
-      <div>Real-time facial emotion recognition on smartphones using EfficientNetV2 and quantization-aware training</div>
+      <div>Real-time facial emotion recognition on smartphones using EfficientNetV2 and quantization-aware training<div class="byline">Submitted to Multimedia Tools and Applications</div></div>
     </aside>
   </section>
   <section class="shell band" id="selective-projects" aria-labelledby="proj-title">
@@ -212,8 +232,8 @@
 <article class="sf-panel" aria-labelledby="sf-title">
   <div class="sf-story">
     <h3 id="sf-title">When should a language model retrieve evidence?</h3>
-    <p>I tested Qwen2.5-7B-Instruct on the SciFact development set. The confidence gate searches for evidence only when the model’s score falls below 0.995.</p>
-    <p class="sf-insight">Compared with always retrieving, the gate cut searches by 55.7%, but macro-F1 fell from 0.668 to 0.546. Searching for the same number of claims at random averaged 0.535.</p>
+    <p>I tested three retrieval strategies on 300 scientific claims from SciFact. With the confidence gate, Qwen2.5-7B-Instruct retrieves evidence only when its top label score falls below 0.995.</p>
+    <p class="sf-insight">Compared with always retrieving, the gate cut searches by 55.7%, but macro-F1 fell from 0.668 to 0.546. Random selection at the same search budget averaged 0.535.</p>
     <a href="https://github.com/OmidGhadami95/active-rag-scifact">Code and report <span aria-hidden="true">↗</span></a>
   </div>
   <div class="sf-chart">
@@ -231,6 +251,7 @@
         <div><dt>Macro-F1</dt><dd data-sf-f1>0.546</dd></div>
         <div><dt>Time / claim</dt><dd data-sf-time>0.502 s</dd></div>
       </dl>
+      <p class="timing">Time per claim is the mean across three 30-claim timing runs.</p>
     </div>
   </div>
 </article>
@@ -316,7 +337,7 @@
     <details class="extra"><summary>Talks &amp; academic service</summary>
       <ul>
         <li><strong>IEEE EMBS BHI 2025, Atlanta.</strong> I presented our feasibility study on depression risk and care burden among dementia caregivers.</li>
-        <li><strong>IEEE ICWR 2024, Tehran.</strong> I presented our work on resolution scaling and taught a tutorial on deploying real-time facial expression models with EfficientNetV2 and TensorFlow Lite.</li>
+        <li><strong>IEEE ICWR 2024, Tehran.</strong> I presented our work on resolution scaling and taught a tutorial on running facial expression models on smartphones. The tutorial covered EfficientNetV2, TensorFlow Lite and inference times below 40 milliseconds.</li>
         <li><strong>Frontiers in Computer and Data Sciences 2024, Tehran.</strong> I presented a short paper on low-latency smartphone inference using convolutional networks and INT8 quantization-aware training.</li>
         <li><strong>Peer review, 2024–2026.</strong> The Journal of Engineering, Wiley.</li>
       </ul>
