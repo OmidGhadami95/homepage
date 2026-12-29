@@ -10,6 +10,7 @@
 <script>try{if(localStorage.getItem('og-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <script defer src="assets/site.js"></script>
 <script defer src="assets/portrait.js"></script>
+<script defer src="assets/draw.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +46,26 @@
       </div>
     </div>
     <figure class="portrait"><img src="assets/omid-ghadami.jpg" width="824" height="800" fetchpriority="high" alt="Omid Ghadami"><canvas width="1220" height="1020" aria-hidden="true"></canvas><input hidden type="range" min="0" max="100" value="62" aria-label="Portrait photo coverage" title="Drag to compare the photograph and halftone"><span class="grip" aria-hidden="true"><i class="bi bi-arrows"></i></span></figure>
+  </section>
+  <section class="shell band" id="research" aria-labelledby="focus-title">
+    <div class="section-head"><h2 id="focus-title">Research focus</h2><a class="more" href="#selective-projects">Explore projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
+    <div class="topics">
+      <article>
+        <canvas data-art="trust" aria-hidden="true"></canvas>
+        <h3>Trustworthy AI</h3>
+        <p>When can we trust a model’s confidence? I study uncertainty in language models and how their behavior changes under adversarial prompts.</p>
+      </article>
+      <article>
+        <canvas data-art="language" aria-hidden="true"></canvas>
+        <h3>Natural language processing</h3>
+        <p>I use text to study caregiver well-being and test when language models need to look up evidence to verify scientific claims.</p>
+      </article>
+      <article>
+        <canvas data-art="vision" aria-hidden="true"></canvas>
+        <h3>Computer vision</h3>
+        <p>In a faded engineering drawing, a single broken line can change what connects to what. I develop segmentation methods to preserve those connections.</p>
+      </article>
+    </div>
   </section>
 </main>
 <footer id="contact" class="shell"><h2>Get in touch</h2><a href="mailto:oghad001@odu.edu">oghad001@odu.edu</a></footer>
