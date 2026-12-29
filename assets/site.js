@@ -1,6 +1,5 @@
 const root = document.documentElement;
 const nav = document.querySelector('#nav');
-const menu = document.querySelector('#menu');
 const theme = document.querySelector('#theme');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -13,24 +12,6 @@ theme.onclick = () => {
   try {localStorage.setItem('og-theme', root.dataset.theme)} catch {}
   syncTheme();
 };
-function toggleMenu(show) {
-  nav.classList.toggle('open', show);
-  menu.setAttribute('aria-expanded', String(show));
-  menu.firstElementChild.className = show ? 'bi bi-x-lg' : 'bi bi-list';
-  if (show) nav.querySelector('a').focus({preventScroll:true});
-}
-menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
-function closeOutside(event) {
-  if (nav.classList.contains('open') && !menu.contains(event.target) && !nav.contains(event.target)) toggleMenu(false);
-}
-document.addEventListener('focusin', closeOutside);
-document.addEventListener('click', closeOutside);
-nav.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false) });
-matchMedia('(min-width: 841px)').addEventListener('change',()=>toggleMenu(false));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {toggleMenu(false); menu.focus()}
-});
-
 const filters = document.querySelector('.filters');
 const papers = Array.from(document.querySelectorAll('[data-topics]'));
 filters.hidden=false;
@@ -59,18 +40,56 @@ copyButton.onclick = async () => {
   clearTimeout(clearFeedback);
   clearFeedback=setTimeout(()=>{copied.textContent=''},3500);
 };
-const sections = Array.from(nav.querySelectorAll('a')).map(link=>[link,document.querySelector(link.hash)]);
-function highlight(){
-  const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight-3;
-  let active = sections[0][0];
-  for(const [link,section] of sections) {
-    if (nearEnd || section.getBoundingClientRect().top < 140) active=link;
+
+// Let the browser handle anchors, history and scroll-padding. Follow the
+// visible section even when a short footer cannot reach the sticky header.
+(() => {
+  const header = document.querySelector('header');
+  const sections = Array.from(nav.querySelectorAll('a[href^="#"]'), link =>
+    [link, document.getElementById(link.hash.slice(1))]
+  ).filter(([, section]) => section);
+  let current = nav.querySelector('[aria-current]');
+  let pending = false;
+
+  function update() {
+    pending = false;
+    const viewport = root.clientHeight;
+    const range = root.scrollHeight - viewport;
+    const top = Math.max(0, window.scrollY);
+    const atEnd = range > 0 && top >= range - 2;
+    const edge = header.getBoundingClientRect().bottom;
+    const marker = edge + Math.min(105, (viewport - edge) * 0.16);
+    let active;
+    for (const [link, section] of sections) {
+      const rect = section.getBoundingClientRect();
+      if (!rect.height || section.hidden) continue;
+      if (!active || atEnd || rect.top <= marker) active = link;
+    }
+
+    const progress = range <= 0 ? 0 : atEnd ? 1 : top / range;
+    header.style.setProperty('--progress', progress.toFixed(5));
+    if (active === current) return;
+    current?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current', 'location');
+    current = active;
   }
-  for(const [link] of sections){
-    if(link===active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(update);
   }
-}
-window.addEventListener('scroll',highlight,{passive:true});
-window.addEventListener('resize',highlight);
-highlight();
+  window.addEventListener('scroll', schedule, {passive: true});
+  for (const event of ['resize', 'hashchange', 'pageshow', 'load']) {
+    window.addEventListener(event, schedule);
+  }
+  if ('ResizeObserver' in window) {
+    const layout = new ResizeObserver(schedule);
+    layout.observe(header);
+    for (const [, section] of sections) layout.observe(section);
+  } else {
+    filters.addEventListener('click', schedule);
+    document.addEventListener('toggle', schedule, true);
+  }
+  update();
+})();

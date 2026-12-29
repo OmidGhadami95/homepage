@@ -15,8 +15,8 @@
 <meta property="profile:last_name" content="Ghadami">
 <meta property="og:url" content="https://omidghadami95.github.io/homepage/">
 <meta property="og:title" content="Omid Ghadami | AI Researcher at Old Dominion University">
-<meta property="og:description" content="Explore Omid Ghadami’s research on trustworthy AI, language models, computer vision and healthcare, with publications, code and an interactive retrieval experiment.">
-<meta property="og:image" content="https://omidghadami95.github.io/homepage/assets/social.jpg">
+<meta property="og:description" content="Explore Omid Ghadami’s research on trustworthy AI, language models, computer vision and healthcare, with publications, code and a neural network playground.">
+<meta property="og:image" content="https://omidghadami95.github.io/homepage/assets/neural-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Omid Ghadami | AI Researcher at Old Dominion University">
 <meta name="twitter:description" content="Research, publications and code on trustworthy AI, natural language processing, computer vision and healthcare.">
-<meta name="twitter:image" content="https://omidghadami95.github.io/homepage/assets/social.jpg">
+<meta name="twitter:image" content="https://omidghadami95.github.io/homepage/assets/neural-preview.jpg">
 <meta name="twitter:image:alt" content="Omid Ghadami, AI researcher at Old Dominion University">
 <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
     "alternateName": ["O. Ghadami", "امید قدمی"],
     "familyName": "Ghadami",
     "url": "https://omidghadami95.github.io/homepage/",
-    "image": "https://omidghadami95.github.io/homepage/assets/omid-ghadami.jpg",
+    "image": "https://omidghadami95.github.io/homepage/assets/omid-ghadami.webp",
     "jobTitle": "PhD Student in Electrical and Computer Engineering",
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -91,28 +91,23 @@
 </script>
 <link rel="preload" as="font" href="assets/fonts/roman.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/fonts/dm.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script>try{if(localStorage.getItem('og-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<script defer src="assets/site.js"></script>
-<script defer src="assets/portrait.js"></script>
+<script defer src="assets/site.js?v=2"></script>
+<link rel="stylesheet" href="assets/lab.css">
+<script defer src="assets/core.js"></script>
+<script defer src="assets/plot.js"></script>
+<script defer src="assets/network.js"></script>
+<script defer src="assets/lab.js"></script>
 <script defer src="assets/draw.js"></script>
 <link rel="stylesheet" href="assets/experiment.css">
 <script defer src="assets/experiment.js"></script>
-<noscript>
-  <style>
-    .actions #menu,.actions #theme,canvas[data-art]{display:none!important}
-    .topics article{display:block}
-    @media(max-width:840px){
-      header{position:static}
-      .bar{height:auto;min-height:var(--header);flex-wrap:wrap;padding-top:14px}
-      #nav{display:flex;position:static;flex-wrap:wrap;order:3;width:100%;padding:6px 0;gap:0 18px;border:0;box-shadow:none}
-      #nav a{padding-block:8px}
-      #nav a[aria-current]{color:inherit}
-      #nav a:after{display:none}
-      :root{scroll-padding-top:0}
-    }
-  </style>
-</noscript>
+<noscript><style>
+  .actions #theme,canvas[data-art],.play-link,#playground{display:none!important}
+  .topics article{display:block}
+  .hero{display:block}
+  .intro p{max-width:720px}
+</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -122,24 +117,28 @@
     <nav aria-label="Main" id="nav">
       <a href="#about-me">About</a>
       <a href="#research">Research</a>
-      <a href="#publication-records">Publications</a>
+      <a href="#publication-records"><span class="wide-label">Publications</span><span class="short-label">Papers</span></a>
       <a href="#selective-projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="actions">
       <button type="button" id="theme" aria-label="Switch to dark mode"><i class="bi bi-moon" aria-hidden="true"></i></button>
-      <a class="cv" href="assets/Omid-Ghadami-CV.pdf" download>Download CV <i class="bi bi-download" aria-hidden="true"></i></a>
-      <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <button type="button" class="play-link" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>Playground</button>
     </div>
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <section class="shell hero" id="about-me" aria-labelledby="name">
+  <section id="about-me" aria-labelledby="name">
+  <div class="shell hero">
     <div class="intro">
-      <div class="eyebrow"><b aria-hidden="true"></b> AI Researcher &nbsp; / &nbsp; Ph.D. Student</div>
+      <div class="identity">
+        <img src="assets/omid-ghadami.webp" width="88" height="88" fetchpriority="high" alt="Omid Ghadami">
+        <div><div class="eyebrow">AI Researcher</div>
+        <div class="place">Norfolk, Virginia</div></div>
+      </div>
       <h1 id="name">Omid <em>Ghadami</em><span>.</span></h1>
-      <p>I’m a Ph.D. student in Electrical and Computer Engineering at <a href="https://www.odu.edu/ece">Old Dominion University</a> in Norfolk, Virginia.</p>
+      <p>I’m a Ph.D. student in Electrical and Computer Engineering at <a href="https://www.odu.edu/ece">Old Dominion University</a>.</p>
       <p>My research spans <strong>trustworthy AI</strong>, <strong>natural language processing</strong> and <strong>computer vision</strong>. I study how models respond when evidence is missing or unreliable.</p>
       <div class="profiles">
         <a href="mailto:oghad001@odu.edu"><i class="bi bi-envelope" aria-hidden="true"></i>Email</a>
@@ -148,13 +147,96 @@
         <a href="https://www.linkedin.com/in/omid-ghadami"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
       </div>
     </div>
-    <figure class="portrait"><img src="assets/omid-ghadami.jpg" width="824" height="800" fetchpriority="high" alt="Omid Ghadami">
-      <canvas width="1220" height="1020" aria-hidden="true"></canvas>
-      <input hidden type="range" min="0" max="100" value="60" aria-label="Portrait photo coverage" title="Drag to compare the photograph and halftone">
-      <span class="grip" aria-hidden="true"><i class="bi bi-arrows"></i></span>
-    </figure>
+    <div id="playground">
+      <div id="lab" role="region" aria-labelledby="lab-title">
+        <div class="lab-head">
+          <h2 id="lab-title">Neural playground</h2>
+          <button id="help" class="icon" aria-label="How to play" title="How to play" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.85c-.75.35-1 1-1 2M12 17h.01"/></svg>
+          </button>
+          <div id="datasets" role="group" aria-label="Dataset">
+            <button data-set="spiral" aria-pressed="true">Spiral</button>
+            <button data-set="rings" aria-pressed="false">Rings</button>
+            <button data-set="moons" aria-pressed="false">Moons</button>
+            <button data-set="xor" aria-pressed="false">XOR</button>
+          </div>
+          <button class="icon" id="expand" aria-label="Expand playground" title="Expand playground" aria-haspopup="dialog"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+        </div>
+        <div class="lab-hints" aria-hidden="true">
+          <span>Tap a neuron to mute it</span><span id="dot-count">96 training dots</span>
+        </div>
+        <div class="instruments">
+          <div class="brain">
+            <div id="units" role="group" aria-label="Mute one neuron at a time"></div>
+            <canvas id="network" role="img" aria-label="Two inputs feed two hidden layers and one output"></canvas>
+          </div>
+          <div class="field">
+            <canvas id="map" tabindex="0" role="button" aria-label="Add a point to the prediction map" aria-describedby="keytip"></canvas>
+            <span id="prediction" hidden></span>
+            <span class="sr-only" id="keytip">Arrow keys move a probe. Enter or Space places a dot in the selected color. Escape hides the probe.</span>
+          </div>
+          <div class="layers">
+            <div class="stepper" role="group" aria-label="First hidden layer">
+              <span>L1</span><button data-layer="0" data-inc="-1" aria-label="Remove neuron from first layer">−</button>
+              <b id="n0">5</b>
+              <button data-layer="0" data-inc="1" aria-label="Add neuron to first layer">+</button>
+            </div>
+            <div class="stepper" role="group" aria-label="Second hidden layer">
+              <span>L2</span><button data-layer="1" data-inc="-1" aria-label="Remove neuron from second layer">−</button>
+              <b id="n1">4</b>
+              <button data-layer="1" data-inc="1" aria-label="Add neuron to second layer">+</button>
+            </div>
+          </div>
+          <div class="brush" role="group" aria-label="Add training examples to the map">
+            <span>Add dots</span>
+            <button data-color="0" aria-pressed="true" aria-label="Blue dots"></button>
+            <button data-color="1" aria-pressed="false" aria-label="Orange dots"></button>
+            <button class="icon" id="undo" disabled aria-label="Undo last dot" title="Undo last dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-5 5 5 5M3 8h12a6 6 0 0 1 0 12H9"/></svg></button>
+          </div>
+        </div>
+        <div class="training">
+          <div class="transport">
+            <button id="run">
+              <svg class="go-train" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>
+              <svg class="pause-train" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg>
+              <span>Train</span>
+            </button>
+            <button class="icon" id="step" title="Train one epoch" aria-label="Train one epoch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 15 12 5 19Z M19 5V19"/></svg></button>
+            <button class="icon" id="rewind" aria-label="Reset to epoch zero" title="Reset to epoch zero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 6"/></svg></button>
+          </div>
+          <label class="timeline"><span>Epoch <b id="epoch">80</b></span><input type="range" aria-label="Training epoch" id="seek" value="80" min="0" max="200" step="1"></label>
+          <dl class="readouts">
+            <div><dt>Loss</dt><dd id="loss">—</dd></div>
+            <div><dt><span>Training </span>accuracy</dt><dd id="accuracy">—</dd></div>
+          </dl>
+        </div>
+        <div class="challenge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v5m-5 1h10"/></svg>
+          <span id="goal">Get 100% accuracy with 8 hidden neurons or fewer.</span>
+          <button id="unmute" hidden>Restore</button>
+          <button id="restore" hidden>Clear dots</button>
+        </div>
+        <div id="announcement" class="sr-only" role="status"></div>
+      </div>
+    </div>
+    <dialog id="studio" aria-label="Neural playground"></dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <button aria-label="Close instructions" class="icon"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <h2 id="guide-title">How to play</h2>
+      <p>Can you make every dot match its background? Blue and orange dots are training examples. The shaded map shows the network’s predictions. Pale areas mean it’s close to a 50/50 guess.</p>
+      <h3>Change the network</h3>
+      <p>Use + and − to change the number of neurons in either hidden layer. Each circle shows one neuron’s response across the map. Orange connections have positive weights and blue ones have negative weights.</p>
+      <p>Tap a hidden neuron to silence it. Watch how the predictions change with the same trained weights. Tap it again to restore it. Training or editing the data also restores it.</p>
+      <h3>Watch it learn</h3>
+      <p>Press Train or drag the epoch slider. One epoch uses every dot once. Loss measures prediction error. Accuracy is the share of training dots classified correctly.</p>
+      <h3>Try a different problem</h3>
+      <p>Switch datasets or choose a color and tap the map to add dots. Each change retrains the network from the same seed to the current epoch. Changing datasets clears added dots.</p>
+      <p>Use the arrow keys on the map to explore predictions and Enter to add a dot. Reset rewinds training to epoch zero.</p>
+    </dialog>
+  </div>
   </section>
-  <section class="shell band" id="research" aria-labelledby="focus-title">
+  <section class="band" id="research" aria-labelledby="focus-title">
+    <div class="shell">
     <div class="section-head"><h2 id="focus-title">Research focus</h2><a class="more" href="#selective-projects">Explore projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
     <div class="topics">
       <article>
@@ -173,8 +255,10 @@
         <p>In a faded engineering drawing, a single broken line can change what connects to what. I develop segmentation methods to preserve those connections.</p>
       </article>
     </div>
+    </div>
   </section>
-  <section id="publication-records" class="shell band" aria-labelledby="pub-title">
+  <section id="publication-records" class="band" aria-labelledby="pub-title">
+    <div class="shell">
     <div class="section-head">
       <h2 id="pub-title">Publications</h2>
       <a class="more" href="https://scholar.google.com/citations?hl=en&amp;user=BzxHbp8AAAAJ">Google Scholar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
@@ -226,8 +310,10 @@
       <div class="meta">Manuscript <span>Submitted Jan 2026</span></div>
       <div>Real-time facial emotion recognition on smartphones using EfficientNetV2 and quantization-aware training<div class="byline">Submitted to Multimedia Tools and Applications</div></div>
     </aside>
+    </div>
   </section>
-  <section class="shell band" id="selective-projects" aria-labelledby="proj-title">
+  <section class="band" id="selective-projects" aria-labelledby="proj-title">
+    <div class="shell">
     <div class="section-head"><h2 id="proj-title">Selected projects</h2><a class="more" href="https://github.com/OmidGhadami95">All on GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
 <article class="sf-panel" aria-labelledby="sf-title">
   <div class="sf-story">
@@ -282,11 +368,13 @@
       <i aria-hidden="true" class="bi bi-arrow-up-right"></i>
     </a>
     </div>
+    </div>
   </section>
-  <section id="experience" class="shell band" aria-labelledby="academic-title">
+  <section id="experience" class="band" aria-labelledby="academic-title">
+    <div class="shell">
     <div class="section-head">
       <h2 id="academic-title">Academic experience</h2>
-      <a class="more" href="assets/Omid-Ghadami-CV.pdf">View CV <i class="bi bi-filetype-pdf" aria-hidden="true"></i></a>
+      <img class="desk" src="assets/at-work.webp" width="132" height="108" loading="lazy" alt="Omid Ghadami at his desk">
     </div>
     <div class="track" id="education">
       <h3>Education</h3>
@@ -361,6 +449,7 @@
         <li><a class="link" href="https://www.coursera.org/account/accomplishments/verify/PK6DW9AJYVXU">Convolutional Neural Networks in TensorFlow</a> · Nov 2021</li>
       </ul>
     </details>
+    </div>
   </section>
 </main>
 <footer id="contact">

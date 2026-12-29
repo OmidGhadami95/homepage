@@ -2,23 +2,27 @@
 
 [Academic homepage](https://omidghadami95.github.io/homepage/) · Ph.D. student in Electrical and Computer Engineering at Old Dominion University.
 
-Research in trustworthy AI, natural language processing, computer vision and healthcare. The site pairs selected publications with an interactive comparison of retrieval strategies on SciFact.
+Research in trustworthy AI, natural language processing, computer vision and healthcare.
 
-## Maintenance
+## Running the site
 
-This is a static GitHub Pages project. Serve the repository root with `python3 -m http.server 8000` and visit http://localhost:8000/. No build or dependency install is required. Keep all local URLs relative to the project base.
+Serve the repository root with `python3 -m http.server 8000` and visit http://localhost:8000/. GitHub Pages serves the static files directly. All dependencies are local, including the fonts and their licenses in `assets/fonts/`. The site stores only the theme preference. Training data and user-added points stay in the browser.
 
-- Edit the visible content and the corresponding structured data in `index.html`.
-- Update the public CV in `assets/Omid-Ghadami-CV.pdf` when academic details change.
-- Keep the SciFact visualization aligned with the [project report](https://github.com/OmidGhadami95/active-rag-scifact).
-- Fonts are served locally under the Open Font License. See `assets/fonts/`.
+## Neural playground
 
-## Research data and interaction
+Choose Spiral, Rings, Moons or XOR. Use + and − to change either hidden layer. Press Train, step one epoch at a time or drag the slider to replay the experiment. Tap a neuron to see the same network with that unit silenced. Tap again to restore it.
 
-The comparison in `assets/experiment.js` replays 300 recorded gate decisions from the [SciFact experiment](https://github.com/OmidGhadami95/active-rag-scifact/blob/main/code/evidence/observed_final.json). It runs entirely in the browser. Counts indicate retrieval, not correctness. Model results are reported for the development split only.
+- `assets/core.js` implements two fully connected tanh layers with 1–8 neurons each, a sigmoid output, binary cross-entropy and full-batch Adam. One epoch means one update over all points. A temporary ablation uses a separate model with one unit's contribution zeroed, keeping the trained model intact.
+- `assets/plot.js` generates 96 examples per preset. The background shows the probability of the orange class. A white boundary marks equal probabilities.
+- `assets/network.js` shows each hidden unit's response to the same input plane. Blue edges are negative weights and orange edges are positive. Width is scaled per layer.
+- `assets/lab.js` manages controls, challenges and replay. The initial view is a 5 + 4 network after 80 epochs. Reconfiguring layers, moving backward or editing the data replays a deterministic run from seed 42. The challenge measures accuracy on the preset training points. Adding dots switches to a custom experiment.
 
-The portrait control moves the boundary between the source photo and a canvas rendering. It also accepts arrow keys. The site has no analytics, cookies or remote scripts. Only the theme preference is stored locally.
+## Research data
+
+The SciFact comparison in `assets/experiment.js` replays 300 recorded decisions from the [project report and evidence](https://github.com/OmidGhadami95/active-rag-scifact/blob/main/code/evidence/observed_final.json). The dots count how many claims triggered retrieval. Performance is reported on the development split.
 
 ## Before release
 
-Test the page at both narrow and wide widths, including keyboard navigation. Compare all three policy counts (0, 133, 300), check DOI links against the publication titles and verify that the public PDF matches the HTML. Preview the page without JavaScript to check the static content. If the domain changes, update the canonical, structured data, social metadata, sitemap and CV links together.
+Keep the visible academic record and structured data in `index.html` synchronized. Use relative local paths. If the domain changes, update the canonical URL, structured data, social metadata and sitemap together.
+
+Check navigation, keyboard access, mobile layouts, both themes and static content without JavaScript. Verify the four publication DOIs and the SciFact policy counts of 0, 133 and 300. In the playground, check that rewind and replay reproduce the same values, silencing and restoring one neuron preserves training state, and custom dots can be undone.
