@@ -98,7 +98,6 @@ try {
 } catch {}
 </script>
 <script defer src="../assets/site.js?v=prism1"></script>
-<script defer src="scenes.js"></script>
 <link rel="stylesheet" href="../assets/lab.css?v=3">
 <script defer src="../assets/core.js"></script>
 <script defer src="../assets/plot.js"></script>
@@ -116,7 +115,14 @@ try {
 <link rel="stylesheet" href="../assets/prism.css?v=2">
 <script defer src="../assets/prism.js?v=1"></script>
 <link rel="stylesheet" href="signatures.css">
-<script defer src="ink.js"></script>
+<script type="module">
+  if (new URLSearchParams(location.search).get('style') === '3') {
+    document.title = 'Omid Ghadami · Brush';
+    await import('../assets/signal.js?v=brush1');
+  } else {
+    await Promise.all([import('./scenes.js'),import('./ink.js')]);
+  }
+</script>
 </head>
 <body>
 <canvas id="signal-scene" aria-hidden="true" hidden></canvas>

@@ -1,3 +1,4 @@
+import {createBrush} from './brush.js';
 // Position shapes the drawing. A separate clock animates its highlights.
 (() => {
   'use strict';
@@ -5,7 +6,10 @@
   const ctx = canvas.getContext('2d');
   const live=document.getElementById('signal-live');
   const pen=live.getContext('2d');
-  if (!ctx || !pen || !window.ResizeObserver) return;
+  const brush=createBrush();
+  if (!ctx || !pen || !window.ResizeObserver){brush.fixed();return;}
+  let nib,route;
+  const preferenceKey=location.pathname.endsWith('/prism.html')?'og-preview-motion':'og-motion';
   const root = document.documentElement;
   const header = document.querySelector('header');
   const sections = [...document.querySelectorAll('main > section, #contact')];
@@ -42,7 +46,7 @@
     const wide = width>930, phone = width<=620;
     const margin = bounds[0].w*.05;
     const rail = rect(document.querySelector('.track h3'));
-    const [home, research, papers, projects, experience, footer] = bounds;
+    const [, research, papers, projects, experience] = bounds;
     const y = box => box.y-bar;
     const mid = bar + .43*(height-bar);
     const head = sections.map(s => rect(s.querySelector('h1,h2')));
@@ -55,10 +59,6 @@
     const heroY = identity.y + identity.h*.39;
     const heroSize = min(intro.w*(phone ? .36 : .52),wide ? 282 : 234, height*.45,max(55,(right-left)/1.056));
     const heroX = max(left+heroSize*.528,min(right-heroSize*.528,intro.x+intro.w*(wide ? .78 : .83)));
-    const slot=rect(signature);
-    const markSize=min(slot.w,(height-bar)*1.54);
-    const finishX=slot.x+slot.w/2;
-    const finishY=slot.y-end+slot.h/2;
     // Stops use actual document measurements. Filtered lists, changed fonts and
     // open disclosures all change the length of the corresponding scene.
     frames = [];
@@ -96,28 +96,28 @@
     key(y(projects)+min(wide?196:135,projects.h*.25),3.17,edge,bar+min(176,height*.34),small);
     key(y(projects)+projects.h*.46,3.28,edge,mid,small*1.27);
     chapter(4,.699,wide?.655:.615,rect(document.querySelector('.track')).y-experience.y);
-    const room = max(0,end-y(experience));
-    key(y(experience)+room*.38,4.07,width>850 ? rail.x+rail.w*.4 : edge,mid,small*.97);
-    key(y(experience)+room*.65,4.25,width>850 ? rail.x+rail.w*.55 : edge,mid,small*1.06);
-    frames = frames.filter(f => f.at<end-1);
-    // Land on the mark just before the bottom. Then pin it to the
-    // footer in document coordinates, including on short landscape screens.
-    const dock=min(end,max(frames[frames.length-1].at+1,end-min(125,footer.h*.24,height-finishY-markSize*.29)));
-    const remaining=dock-frames[frames.length-1].at;
-    const copy=rect(document.querySelector('.contact-copy'));
-    const stacked=slot.y>=copy.y+copy.h-1;
-    if(stacked && remaining>90){
-      // Let the strands pass beside the address. They only become opaque
-      // once they have arrived in the dedicated space below it.
-      const runway=min(118,remaining*.57);
-      const base=finishY+end-dock;
-      key(dock-runway,4.59,width*.98,min(height-42,base+35),small*.71);
-      key(dock-runway*.64,4.72,width*.87,min(height-12,base+58),small*.62);
-    }else if(remaining>105) {
-      key(dock-min(181,remaining*.53),4.71,finishX,finishY+end-dock-32,markSize*.74);
+    const railX=width>850 ? rail.x+rail.w*.42 : edge;
+
+    // Keep the very last pose in document space. This lets the pen hit
+    // exactly the same point even while the page is still coasting.
+    nib=brush.layout();
+    if(!nib)return false;
+    const stacked=nib.top>=rect(document.querySelector('.address')).y+40;
+    const dock=min(end,max(y(experience)+1,nib.bottom-height+9));
+    const run=min(max(1,(dock-y(experience))*.35),max(145,min(340,(height-bar)*.34)));
+    const gate=dock-run;
+    const size=min(nib.width*1.05,(height-bar)*.57);
+    const startX=stacked ? width-small*.29 : nib.x+size*.24;
+    const startY=stacked ? height*.65 : mix(mid,nib.y-dock,.28);
+    const gateSize=min(small*.92,(height-bar)*.51);
+    route={gate,dock,run,size,stacked,startX,startY,gateSize};
+    frames=frames.filter(f=>f.at<gate-1);
+    const spare=gate-y(experience);
+    if(spare>1)key(y(experience)+min((end-y(experience))*.38,spare*.55),4.05,railX,mid,small*.97);
+    if(spare>300){
+      key(y(experience)+spare*.72,4.09,railX,mid,small);
     }
-    if(dock<end-1)key(dock,5,finishX,finishY+end-dock,markSize);
-    key(end,5,finishX,finishY,markSize);
+    key(gate,4.15,startX,startY,gateSize);
     protection = masks();
     layoutDirty = false;
     return true;
@@ -130,14 +130,22 @@
     const t=clamp((y-a.at)/max(1,b.at-a.at)), f=ease(t);
     // Smooth translation, with a small, steady component to the morph so the
     // drawing also changes during long stretches of reading.
-    if(a.shape===5)return {x:a.x,y:a.y-(y-a.at),size:a.size,shape:5};
     return {x:mix(a.x,b.x,f),y:mix(a.y,b.y,f),size:mix(a.size,b.size,f),
       shape:mix(a.shape,b.shape,mix(t,f,.54))};
   }
 
   // The same 40 strands form a lens, feature planes, token attention,
-  // a neural graph, a latent surface and finally the owner's initials.
+  // a neural graph, and a latent surface and finally the brush lead-in.
   const rows=40, steps=48;
+  // The forty strands fold into a single curved lead-in. Every strand
+  // reaches (0,0), tangent to the first rising stroke of the O.
+  function leadIn(row,u,out) {
+    const v=1-u, a=v*v*v, b=3*v*v*u, c=3*v*u*u;
+    const f=row*tau/rows;
+    out[0]=a*(.36+.09*sin(f)) - b*(.13+.07*cos(f)) - c*.14;
+    out[1]=a*(-.38+.08*cos(f)) - b*.37 + c*.335;
+    out[2]=.085*sin(f)*v*v;
+  }
   function point(stage,j,t,phase,xyz) {
     let x, y, z = 0;
     const u=t-.5, a=t*tau;
@@ -185,6 +193,7 @@
         z=.057*sin((layer+t)*PI);
         break;
       }
+      case 5: return leadIn(j,t,xyz);
       case 4: {
         const phi=(j/rows)*tau;
         const spin=phase*1.8;
@@ -195,7 +204,7 @@
         z=r*sin(theta)-.124*sin(v);
         break;
       }
-      case 5: return destination(j,t,xyz);
+
     }
     xyz[0]=x;
     xyz[1]=y;
@@ -254,8 +263,6 @@
 
   function weave(pose,ink) {
     const {shape,x,y,size}=pose;
-    if(shape>=4)makeGlyph();
-    if(shape>=4.985) return;
     const first=min(4,floor(shape)), t=shape-first;
     const bend=sin(PI*t), turn=.28*sin(shape*tau*.84)*clamp(5-shape);
     const ct=cos(turn), st=sin(turn);
@@ -282,7 +289,7 @@
     ctx.strokeStyle=ctx.fillStyle=ink;
     ctx.lineJoin='bevel';
     ctx.lineCap='round';
-    const strength=(1-eyeWeight(shape))*(1-markWeight(shape));
+    const strength=(1-eyeWeight(shape))*(1-ease(clamp((shape-4.82)/.18)));
     // Group strokes by depth. Drawing the contours as paths keeps the
     // crossings translucent even when dozens of curves coincide.
     for (let group=0;group<4;group++) {
@@ -729,52 +736,68 @@
     }
   }
 
-  // Two crossing rings. The gaps at alternate intersections are intentional.
-  const signature=document.querySelector('.signature');
-  let strokes;
-  function makeGlyph() {
-    if(strokes)return;
-    strokes=Array.from(signature.querySelectorAll('path'),path=>{
-      const length=path.getTotalLength();
-      const points=Array.from({length:steps+1},(_,i)=>path.getPointAtLength(length*i/steps));
-      return {curve:new Path2D(path.getAttribute('d')),length,points};
-    });
-  }
-  function destination(j,u,xyz) {
-    const index=j<20?0:j<26?1:2;
-    const p=strokes[index].points[Math.round(u*steps)];
-    xyz[0]=(p.x-100)/200;
-    xyz[1]=(p.y-56)/200;
-    xyz[2]=0;
-  }
-  function markWeight(shape){return ease(clamp((shape-4.72)/.265));}
-  function sign(t,weight) {
-    const {x,y,size}=pose;
-    pen.save();
-    pen.translate(x-size/2,y-size*.28);
-    pen.scale(size/200,size/200);
-    pen.lineJoin='miter';
-    pen.lineCap='butt';
-    pen.lineWidth=2.3;
-    pen.strokeStyle='#bdcfce';
-    // Trace once as the strands arrive, then leave only the small terminal alive.
-    const progress=ease(clamp(t/1.25));
-    for(let i=0;i<strokes.length;i++){
-      const {length,curve}=strokes[i];
-      const u=i===0 ? clamp(progress*1.85) : i===1 ? clamp((progress-.32)*4) : clamp((progress-.57)/.43);
-      pen.globalAlpha=weight;
-      if(u<1){
-        pen.globalAlpha=weight*.25;
-        pen.stroke(curve);
-        pen.globalAlpha=weight;
-        pen.setLineDash([u*length,length+3]);
-      }
-      if(u>0)pen.stroke(curve);
-      pen.setLineDash([]);
+  // Scroll carries the loop down from Experience. The last fraction plays
+  // automatically, so fast wheel input and a direct #contact get the same
+  // continuous approach, even if the browser skipped every in-between frame.
+  const release=.65;
+  let landing=null, inkMs=-1,offset=null;
+  function journey(y) {
+    const {gate,dock,run,size,stacked,startX,startY,gateSize}=route;
+    inkMs=-1;
+    offset=null;
+    const tipY=nib.y-y;
+    if(landing && (y<gate || nib.top-y>=height+1)){
+      landing=null;
+      brush.write(-1);
     }
-    const pulse=.5+.5*cos(t*tau/5.6);
-    circle(137,56,3.8+.55*pulse,'#7de5cc',weight*ease(clamp((progress-.9)*10)));
-    pen.restore();
+    if(y<gate)return locate(y);
+    if(!landing && y>=dock-.75){
+      const from=clamp((last-gate)/run)*release;
+      const flight=.45+.38*(1-from/release);
+      // Arriving with motion already paused shows the finished lettering.
+      // Pausing mid-flight simply holds the existing clock at its current pose.
+      landing={from,flight,start:seconds-(paused ? flight+brush.written : 0)};
+    }
+    let p=release*clamp((y-gate)/run);
+    if(landing){
+      const {start,flight,from}=landing;
+      const elapsed=seconds-start;
+      const time=clamp(elapsed/flight);
+      p=mix(from,1,mix(time,ease(time),.56));
+      inkMs=(elapsed-flight)*1000;
+      if(inkMs>=0)offset=brush.write(inkMs);
+    }
+    const f=ease(p);
+    // In the stacked layout keep the knot in the right margin until the
+    // signature clears the email. Unwind across the open space below it.
+    const side=stacked ? ease(clamp((p-.39)/.61)) : f;
+    const anchor=mix(min(height-25,tipY),tipY,ease(clamp((p-.44)/.56)));
+    return {x:mix(startX,nib.x,side)+size*.07*sin(PI*p),
+      y:mix(startY,anchor,f)-size*.12*sin(PI*p),
+      size:mix(gateSize,size,f),shape:4.15+.85*p};
+  }
+
+  // A bright strand becomes the tip. Keep the end attached to the first
+  // ink for a few frames while the tail slides into the brush.
+  function feed(shape) {
+    const approach=ease(clamp((shape-4.19)/.55));
+    if(!approach)return;
+    const amount=ease(clamp(inkMs/190));
+    const u=1-.49*(1-ease(clamp((shape-4.4)/.6)));
+    const power=approach*(1-amount);
+    if(power<.001)return;
+    for(let i=0;i<4;i++){
+      const row=6+9*i;
+      segment(row,amount*u,u,power*.3,color,1.05);
+    }
+    const tail=clamp(u-.4*(1-amount));
+    segment(15,tail,u,power*.90,'#c8dff2',1.62);
+    const tx=along(px,15,u),ty=along(py,15,u);
+    const x=tx+(offset?.x||0),y=ty+(offset?.y||0);
+    const r=2.5-.8*approach;
+    circle(x,y,r*3.6,'#82f5ee',power*.13);
+    circle(x,y,r*1.76,'#a7f2ed',power*.32);
+    circle(x,y,r,'#ecffff',power);
   }
 
   function artwork(time) {
@@ -790,9 +813,10 @@
     const fold=shapeWeight(4,shape);
     if (maps>0) scan(time,maps);
     if (fold>0) surface(time,fold);
-    const endMark=markWeight(shape);
-    if (endMark>0) sign(time-markStart,endMark);
-    const inBetween=1-min(1,lens+words+neural+maps+fold+endMark);
+
+    const final=ease(clamp((shape-4.35)/.53));
+    if(shape>4.19)feed(shape);
+    const inBetween=(1-min(1,lens+words+neural+maps+fold))*(1-final);
     if (inBetween>.002) {
       for (let j=0;j<4;j++) {
         const p=time*.47+j*.25;
@@ -804,20 +828,20 @@
 
   // The full page is only redrawn on a scroll or a layout change. Between
   // scrolls just a small, transparent tile over the current figure is alive.
-  let networkStart=0,markStart=0;
+  let networkStart=0;
   let tile, pose, sleep=0, frame=0, seconds=0, previous=null, paused=false;
   const motion=document.getElementById('motion');
   const runner=document.getElementById('run');
   const dialogs=[...document.querySelectorAll('dialog')];
   const playing=()=>!paused && !runner.hasAttribute('data-running') && !dialogs.some(d=>d.open);
-  try { paused=localStorage.getItem('og-motion')==='paused'; } catch {}
+  try { paused=localStorage.getItem(preferenceKey)==='paused'; } catch {}
 
   function place() {
     const {x,y,size}=pose;
     // Bucket dimensions to keep the backing store stable during a morph.
-    const span=pose.shape<.08 ? .53 : pose.shape>4.72 ? .62 : Math.abs(pose.shape-3)<.16 ? .66 : 1.08;
+    const span=pose.shape<.08 ? .53 : Math.abs(pose.shape-3)<.16 ? .66 : 1.08;
     const w=Math.ceil((size*1.22+18)/64)*64, h=Math.ceil((size*span+20)/48)*48;
-    const scale=min(devicePixelRatio||1,pose.shape>4.72 ? 2.4 : pose.shape<.08 ? 2 : 1.55,Math.sqrt(340000/(w*h)));
+    const scale=min(devicePixelRatio||1,pose.shape<.08 ? 2 : 1.55,Math.sqrt(340000/(w*h)));
     const left=Math.round(x-w/2), top=Math.round(y-h/2);
     const pw=Math.round(w*scale), ph=Math.round(h*scale);
     if (!tile || tile.w!==w || tile.h!==h || live.width!==pw || live.height!==ph) {
@@ -854,28 +878,42 @@
     const dirty=layoutDirty;
     if (dirty && !measure()) return;
     const y=max(0,min(end,scrollY));
-    const changed=dirty || y!==last;
-    if (changed) {
-      last=y;
-      const prior=pose?.shape ?? 0;
-      pose=locate(y);
-      if (prior<4.72 && pose.shape>=4.72) markStart=paused ? seconds-1.25 : seconds;
-      if (Math.abs(prior-3)>.15 && Math.abs(pose.shape-3)<=.15) networkStart=seconds;
+    const animate=playing();
+    if(animate && previous!==null)seconds+=min(.11,max(0,now-previous)/1000);
+    previous=animate ? now : null;
+    const prior=pose?.shape ?? 0;
+    const next=journey(y);
+    const changed=dirty || last!==y || prior!==next.shape;
+    pose=next;
+    last=y;
+    if(Math.abs(prior-3)>.15 && Math.abs(pose.shape-3)<=.15)networkStart=seconds;
+    if(inkMs>=190){
+      if(canvas.style.opacity!=="0"){
+        canvas.style.opacity=live.style.opacity="0";
+        ctx.clearRect(0,0,width,height);
+        if(tile)pen.clearRect(tile.left,tile.top,tile.w,tile.h);
+      }
+      if(animate && inkMs<brush.duration)frame=requestAnimationFrame(draw);
+      else previous=null;
+      return;
+    }
+    if(canvas.style.opacity==="0"){
+      canvas.style.opacity=live.style.opacity="";
+      brush.write(-1);
+    }
+    if(changed){
       paint(y,pose);
       place();
     }
-    const animate=playing();
-    if (animate && previous!==null) seconds+=min(.15,max(0,now-previous)/1000);
-    previous=animate ? now : null;
     illuminate(seconds);
     if (animate) {
-      // A timer lets the browser rest between frames, including on 120 Hz screens.
-      const focusing=pose.shape<.08 && (blink(seconds+.09)<1 || seconds-cursorAt<.42 ||
-        looks.some(([at])=>Math.abs(seconds%16-at-.12)<.22));
-      const rate=focusing ? 38 : pose.shape<.08 ? 14 :
-          pose.shape>4.72 ? (seconds-markStart<1.5 ? 30 : 8) :
-          width<620 ? 16 : 21;
-      sleep=setTimeout(request,1000/rate-8);
+      if(landing)frame=requestAnimationFrame(draw);
+      else{
+        const focusing=pose.shape<.08 && (blink(seconds+.09)<1 || seconds-cursorAt<.42 ||
+          looks.some(([at])=>Math.abs(seconds%16-at-.12)<.22));
+        const rate=focusing ? 38 : pose.shape<.08 ? 14 : width<620 ? 16 : 21;
+        sleep=setTimeout(request,1000/rate-8);
+      }
     }
   }
   function request() {
@@ -883,7 +921,7 @@
     if (frame || quiet.matches || document.hidden) return;
     frame=requestAnimationFrame(draw);
   }
-  function resize() { layoutDirty=true; request(); }
+  function resize() { if(quiet.matches){brush.fixed();return;} layoutDirty=true; request(); }
   function stop() {
     clearTimeout(sleep);
     cancelAnimationFrame(frame);
@@ -899,9 +937,11 @@
     trackPointer();
     motion.hidden=canvas.hidden=live.hidden=quiet.matches;
     if (quiet.matches) {
+      brush.fixed();
       canvas.width=canvas.height=live.width=live.height=1;
       window.removeEventListener('scroll',request);
     } else {
+      brush.write(-1);
       window.addEventListener('scroll',request,{passive:true});
       resize();
     }
@@ -914,7 +954,7 @@
   }
   motion.addEventListener('click',()=>{
     paused=!paused;
-    try { localStorage.setItem('og-motion',paused?'paused':'on'); } catch {}
+    try { localStorage.setItem(preferenceKey,paused?'paused':'on'); } catch {}
     label();
     trackPointer();
     stop();

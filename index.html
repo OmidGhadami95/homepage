@@ -98,7 +98,7 @@ try {
 } catch {}
 </script>
 <script defer src="assets/site.js?v=prism1"></script>
-<script defer src="assets/signal.js?v=prism2"></script>
+<script type="module" src="assets/signal.js?v=brush1"></script>
 <link rel="stylesheet" href="assets/lab.css?v=3">
 <script defer src="assets/core.js"></script>
 <script defer src="assets/plot.js"></script>
@@ -108,12 +108,12 @@ try {
 <link rel="stylesheet" href="assets/experiment.css">
 <script defer src="assets/experiment.js"></script>
 <noscript><style>
-  .actions #theme,canvas[data-art],.play-link,#playground{display:none!important}
+  .actions #theme,canvas[data-art],.play-link,#playground,.signature,.ink-header{display:none!important} .mark::after{content:"OG"}
   #research .topics article{display:block}
   html[data-design] #about-me .hero{display:block}
   .intro p{max-width:720px}
 </style></noscript>
-<link rel="stylesheet" href="assets/prism.css?v=2">
+<link rel="stylesheet" href="assets/prism.css?v=brush1">
 <script defer src="assets/prism.js?v=1"></script>
 </head>
 <body>
@@ -123,12 +123,7 @@ try {
 <header>
   <div class="shell bar">
     <a class="mark" href="#about-me" aria-label="Omid Ghadami, home">
-      <svg viewBox="0 0 200 112" width="51" height="29" fill="none" stroke="currentColor" stroke-width="7.6" aria-hidden="true">
-        <path d="M92.4666 89.1177 A45 45 0 1 1 104.9437 69.4475"/>
-        <path d="M171.4415 25.8891 A45 45 0 0 0 107.5334 22.8823"/>
-        <path d="M95.0563 42.5525 A45 45 0 1 0 183.0000 56.0000 H137"/>
-        <circle cx="137" cy="56" r="7.6" fill="var(--blue)" stroke="none"/>
-      </svg>
+      <canvas class="ink-header" aria-hidden="true"></canvas>
     </a>
     <nav aria-label="Main" id="nav">
       <a href="#about-me">About</a>
@@ -508,12 +503,7 @@ try {
         </div>
       </div>
       <div class="signature" aria-hidden="true">
-        <svg viewBox="0 0 200 112" fill="none" stroke="currentColor" stroke-width="2.3">
-          <path d="M95.7615 85.7517 A45 45 0 1 1 103.3028 73.8627"/>
-          <path d="M171.4415 25.8891 A45 45 0 0 0 104.2385 26.2483"/>
-          <path d="M96.6972 38.1373 A45 45 0 1 0 183.0000 56.0000 H137"/>
-          <circle cx="137" cy="56" r="4.1" fill="#7de5cc" stroke="none"/>
-        </svg>
+        <canvas data-signature></canvas>
       </div>
     </div>
     <div class="end">

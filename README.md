@@ -10,11 +10,13 @@ Serve the repository root with `python3 -m http.server 8000` and visit http://lo
 
 ## Scroll artwork
 
-The background in `assets/signal.js` follows one drawing from a lens to a stack of feature maps, attention links, a neural network, a folded surface and the OG monogram. The curves illustrate the research themes. The separate playground runs the trainable model.
+The background in `assets/signal.js` follows one drawing from a lens to a stack of feature maps, attention links, a neural network, a folded surface and the handwritten OG signature. The curves illustrate the research themes. The separate playground runs the trainable model.
 
 The drawing uses Canvas 2D. Its geometry comes from the actual section positions, so filtering papers or opening the thesis changes the scroll distances. A low-resolution mask keeps strokes away from text and controls. When adding an interactive panel, include its selector in `masks()` if text runs across the drawing.
 
-Scrolling schedules one frame at a time. At rest, a smaller canvas animates only the local illustration. The pause button freezes the clock. Training, open dialogs and hidden tabs suspend automatic rendering. With reduced motion, the inline SVG in the footer serves as a static signature. The last strands converge on the three SVG paths of the two interlocking letters. The header uses slightly wider openings and heavier strokes so the crossings stay legible at small sizes.
+Scrolling schedules one frame at a time. At rest, a smaller canvas animates only the local illustration. The pause button freezes the clock. Training, open dialogs and hidden tabs suspend automatic rendering.
+
+At Contact, the strands of the folded surface converge at the first point of the O, measured from the Brush lettering in `assets/brush.js`. The tip of the last strand follows the pen as it begins to write. One clock controls the approach, strokes, single glint and fade. The animation stops until the signature leaves the viewport and returns. Reduced motion shows a static signature. The header uses a heavier version of the same strokes.
 
 The interactive figure at the top uses a separate perspective renderer in `assets/prism.js`. Drag or press the arrow keys to rotate the model. Network, Surface and Orbit project the same 1,000 points in different arrangements. The figure stops rendering automatically when it leaves the viewport. Prism is served at the canonical site URL. The three earlier alternatives in `preview/` retain their own styles, scripts and noindex directive.
 
@@ -39,4 +41,4 @@ The Research questions section gives examples of work in the fields listed in th
 
 Check navigation, keyboard access, mobile layouts, both themes and static content without JavaScript. Verify the four publication DOIs and the SciFact policy counts of 0, 133 and 300. In the playground, check that rewind and replay reproduce the same values, silencing and restoring one neuron preserves training state, and custom dots can be undone.
 
-At narrow widths, check that the six navigation links remain visible in both orientations. Scroll in both directions with the thesis open and a publication filter active. The monogram should resolve at Contact and the lens should return at About. Toggle motion preferences while the page is open and confirm that the scene disappears and resumes at the current position.
+At narrow widths, check that the six navigation links remain visible in both orientations. Scroll in both directions with the thesis open and a publication filter active. Check the transition into the O during slow scrolling, a fast jump and a direct visit to `#contact`. The lens should return at About. Toggle motion preferences while the page is open and confirm that the scene disappears and resumes at the current position.
