@@ -81,13 +81,11 @@ html[data-design=prism][data-theme=dark]{
 }
 @media print{.volume,.lab-note{display:none!important}}
 
-/* The masthead and the dimensional closing mark share one set of outlines. */
+/* Open the crossings a little further at masthead size. */
 .mark{padding:0;display:flex;align-items:center;min-height:36px}
-.mark svg{display:block}
-#og-type .period{fill:#12b49f}
-[data-theme=dark] #og-type .period{fill:#78ffdf}
+.mark svg{display:block;height:auto}
 @media(max-width:930px){.mark svg{width:47px}}
-@media(max-width:620px),(max-height:480px){.mark svg{width:39px}}
+@media(max-width:620px),(max-height:480px){.mark svg{width:42px}}
 .topic{display:block;font:550 12px/1.5 var(--mono);text-transform:uppercase;color:var(--blue);letter-spacing:.085em;margin:0 0 11px}
 .topics h3{font-weight:560;line-height:1.19;letter-spacing:-.034em;text-wrap:balance}
 .topics p{margin-top:13px;text-wrap:pretty}
@@ -95,8 +93,7 @@ html[data-design=prism][data-theme=dark]{
 @media(max-width:610px){.topics{gap:34px}.topics p{margin-top:10px}.topics canvas{margin-bottom:6px}}
 @media screen{
  [data-design=prism] #contact{
-   background:radial-gradient(ellipse 48% 120% at 76% 39%,#0d4748 0%,transparent 72%),
-     linear-gradient(112deg,#060f15,#081f29 72%,#061820);
+   background:#091317;
    padding:0 0 30px;border-top:1px solid #79ffe128;
  }
  .contact-row{display:grid;grid-template-columns:1.05fr 1fr;gap:4%;align-items:center;padding-block:clamp(38px,4.4vw,70px)}
@@ -107,8 +104,7 @@ html[data-design=prism][data-theme=dark]{
  #copy{font-size:17px;display:grid;place-items:center}
  #copy[hidden]{display:none}
  #copied{position:absolute;top:100%;left:0}
- .signature{position:relative;width:100%;max-width:560px;aspect-ratio:1.95;justify-self:center;color:#b5efe9}
- .signature::before{content:"";position:absolute;inset:-8% -2%;background:radial-gradient(circle,#9cfff356 .75px,transparent 1px) center / 18px 18px;mask-image:radial-gradient(ellipse at center,#0005 35%,transparent 71%);pointer-events:none}
+ .signature{position:relative;width:clamp(196px,20vw,260px);aspect-ratio:200/112;justify-self:center;color:#bdcfce}
  .signature svg{display:block;width:100%;height:100%;position:absolute;inset:0}
  #signal-live:not([hidden])~#contact .signature svg{visibility:hidden}
  .end{color:#d0e2e6;border-top-color:#a2f3e336;font-size:14px;gap:14px}
@@ -122,9 +118,8 @@ html[data-design=prism][data-theme=dark]{
   .end .back{font-size:13px}
  }
  @media(max-width:700px){
-  [data-design=prism] #contact{background:radial-gradient(ellipse 83% 53% at 50% 58%,#0c4244,transparent 80%),linear-gradient(140deg,#071319,#071d28)}
-  .contact-row{grid-template-columns:1fr;gap:23px;padding-block:40px 22px}
-  .signature{max-width:378px}
+  .contact-row{grid-template-columns:1fr;gap:24px;padding-block:40px 30px}
+  .signature{width:clamp(145px,41vw,175px)}
   [data-design=prism] #contact h2{font-size:clamp(39px,11vw,56px)}
   #contact p{margin-top:14px}
   #contact .address{margin-top:8px}
@@ -140,6 +135,7 @@ html[data-design=prism][data-theme=dark]{
  }
  @media(max-height:460px) and (min-width:540px){
   .contact-row{grid-template-columns:1.1fr 1fr;gap:1%;padding:18px 0}
+  .signature{width:150px}
   [data-design=prism] #contact{padding-bottom:14px}
   [data-design=prism] #contact h2{font-size:36px}
   #contact p{font-size:14px;margin:8px 0 0}

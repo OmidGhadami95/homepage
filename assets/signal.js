@@ -56,7 +56,7 @@
     const heroSize = min(intro.w*(phone ? .36 : .52),wide ? 282 : 234, height*.45,max(55,(right-left)/1.056));
     const heroX = max(left+heroSize*.528,min(right-heroSize*.528,intro.x+intro.w*(wide ? .78 : .83)));
     const slot=rect(signature);
-    const markSize=min(slot.w*.91,slot.h*1.83,(height-bar)*1.6);
+    const markSize=min(slot.w,(height-bar)*1.54);
     const finishX=slot.x+slot.w/2;
     const finishY=slot.y-end+slot.h/2;
     // Stops use actual document measurements. Filtered lists, changed fonts and
@@ -104,7 +104,8 @@
     // footer in document coordinates, including on short landscape screens.
     const dock=min(end,max(frames[frames.length-1].at+1,end-min(125,footer.h*.24,height-finishY-markSize*.29)));
     const remaining=dock-frames[frames.length-1].at;
-    const stacked=slot.y>=rect(document.querySelector('.contact-copy')).y+5;
+    const copy=rect(document.querySelector('.contact-copy'));
+    const stacked=slot.y>=copy.y+copy.h-1;
     if(stacked && remaining>90){
       // Let the strands pass beside the address. They only become opaque
       // once they have arrived in the dedicated space below it.
@@ -461,7 +462,6 @@
     [7.4,.026,.004],[10.75,.084,-.006],[12.2,-.069,.02],[15,0,0]];
   let cursorAt=-10, aimX=0, aimY=0, gazeX=0, gazeY=0;
   function watch(e) {
-    if(e.pointerType==='mouse' && pose?.shape>4.75 && playing())return aimMark(e);
     if (e.pointerType!=='mouse' || !pose || pose.shape>.34 || !playing()) return;
     cursorAt=seconds;
     aimX=.078*Math.tanh((e.clientX-pose.x)/148);
@@ -729,192 +729,51 @@
     }
   }
 
-  // The outlines in the page's small SVG are also the cross-sections of
-  // the four solids. Cache arc-length samples once, on approach to Contact.
-  const signature = document.querySelector('.signature');
-  let rings, faces, responseX=0, responseY=0, hoverX=0, hoverY=0, pointed=-8;
-  function makeGlyph(){
-    if(rings) return;
-    const paths=[...signature.querySelectorAll('defs path'),
-      ...signature.querySelectorAll('#og-type path:not(:first-child)')];
-    rings=paths.map((path,j)=>{
-      const length=path.getTotalLength(), count=[192,112,288,64][j];
-      const p=new Float32Array(count*2);
-      for(let i=0;i<count;i++){
-        const v=path.getPointAtLength(length*i/count);
-        p[i*2]=v.x-237; p[i*2+1]=v.y-93;
-      }
-      return p;
+  // Two crossing rings. The gaps at alternate intersections are intentional.
+  const signature=document.querySelector('.signature');
+  let strokes;
+  function makeGlyph() {
+    if(strokes)return;
+    strokes=Array.from(signature.querySelectorAll('path'),path=>{
+      const length=path.getTotalLength();
+      const points=Array.from({length:steps+1},(_,i)=>path.getPointAtLength(length*i/steps));
+      return {curve:new Path2D(path.getAttribute('d')),length,points};
     });
-    faces=rings.map(t=>new Float32Array(t.length));
   }
-  // End each of the 40 strands on an actual edge instead of substituting
-  // text over the old drawing. The O counter has its own contour.
-  function destination(j,u,xyz){
-    const i=j<11?0:j<18?1:j<36?2:3;
-    const ring=rings[i], k=(Math.round(u*ring.length/2)*2)%ring.length;
-    const z=((j%5)-2)*12;
-    const x=ring[k], y=ring[k+1];
-    xyz[0]=(x*.96-z*.3)/474;
-    xyz[1]=(y-.06*x-z*.25)/474;
-    xyz[2]=(z+.24*x+.25*y)/474;
+  function destination(j,u,xyz) {
+    const index=j<20?0:j<26?1:2;
+    const p=strokes[index].points[Math.round(u*steps)];
+    xyz[0]=(p.x-100)/200;
+    xyz[1]=(p.y-56)/200;
+    xyz[2]=0;
   }
-  function aimMark(e) {
-    pointed=seconds;
-    hoverX=Math.tanh((e.clientX-pose.x)*2.6/pose.size);
-    hoverY=Math.tanh((e.clientY-pose.y)*3/pose.size);
-  }
-  function markWeight(shape){ return ease(clamp((shape-4.72)/.265)); }
+  function markWeight(shape){return ease(clamp((shape-4.72)/.265));}
   function sign(t,weight) {
     const {x,y,size}=pose;
-    const pointer=1-ease(clamp((seconds-pointed-1.5)/1.8));
-    if(!paused){
-      responseX=mix(responseX,pointer*hoverX,.18);
-      responseY=mix(responseY,pointer*hoverY,.18);
-    }
-    const settle=1-ease(clamp(t/1.5));
-    const yaw=-.315-.14*sin(.87*t)-.21*settle+responseX*.28;
-    const pitch=.275+.095*sin(.92*t+.43)+.14*settle-responseY*.18;
-    const ca=cos(yaw), sa=sin(yaw), cb=cos(pitch), sb=sin(pitch);
-    const roll=.017*sin(.62*t);
-    const expand=(.5+.5*cos(.85*t-.3))**4;
-    const depth=39+14*expand+32*settle;
-    // Tilt all layers and project them through the same pinhole.
-    const screen=new Float32Array(2);
-    function project(a,b,z,out=screen,index=0) {
-      const X=a*ca+z*sa, Z=z*ca-a*sa;
-      const Y=b*cb-Z*sb;
-      const perspective=1/(1-(Z*cb+b*sb)*.00086);
-      out[index]=X*perspective;
-      out[index+1]=Y*perspective;
-      return out;
-    }
-    function shape(z,first,stop){
-      pen.beginPath();
-      for(let n=first;n<stop;n++){
-        const p=rings[n], q=faces[n];
-        for(let i=0;i<p.length;i+=2){
-          project(p[i],p[i+1],z,q,i);
-          if(i===0)pen.moveTo(q[0],q[1]);
-          else pen.lineTo(q[i],q[i+1]);
-        }
-        pen.closePath();
-      }
-    }
-    function finish(fill,a=1) {
-      pen.globalAlpha=a*weight; pen.fillStyle=fill; pen.fill('evenodd');
-    }
-    function edge(stroke,thick,a=1) {
-      pen.globalAlpha=a*weight;pen.strokeStyle=stroke;pen.lineWidth=thick;pen.stroke();
-    }
-    function gradient(ax,ay,bx,by,colors){
-      const g=pen.createLinearGradient(ax,ay,bx,by);
-      for(let i=0;i<colors.length;i++)g.addColorStop(i/(colors.length-1),colors[i]);
-      return g;
-    }
-    const frost=gradient(-60,-114,38,108,
-      ['#eafffc','#94f5ed','#3ea7be','#135571','#158c99','#67e8d8','#c7fff6']);
-    const bevel=gradient(-70,-122,32,108,
-      ['#93ffe7','#fcfffb','#3daeb7','#edffff','#81ffdf','#1b899d','#8cf6ec']);
-    const wall=gradient(-22,-88,0,125,
-      ['#084454','#249ca5','#05202e','#0f6271','#031924','#0e465b','#063142']);
-    const pulse=(t*.147+.02)%1;
-    const sweep=mix(-380,418,pulse);
-    const flare=gradient(sweep-100,-56,sweep+60,36,
-      ['#ecffff00','#b0fbff0c','#deffff85','#b0ffff16','#bcfaff00']);
-    const heat=Math.exp(-(((pulse-.77)/.087)**2));
-    const bright='#d7fffc', mint='#65ffe0';
-    const dot=gradient(194,-2,218,85,['#fff','#adfff2',mint,'#28d0be']);
-    const width=474/size;
-    function star(x,y,r,alpha){
-      circle(x,y,r*5.5,'#64fff4',weight*.06*alpha);
-      circle(x,y,r*2.5,'#65ffe0',weight*.18*alpha);
-      circle(x,y,r,'#edffff',weight*alpha);
-    }
     pen.save();
-    pen.translate(x,y);
-    pen.scale(1/width,1/width);
-    pen.rotate(roll);
-    // Tiny emitters lift off the outlines before returning to the rear plate.
-    for(let j=0;j<(size<365?35:65);j++){
-      const p=rings[j%3===0?0:2], i=j*86%p.length;
-      const f=(t*.135+j*.618034)%1;
-      const spread=sin(PI*f);
-      const v=project(p[i]+cos(71*j)*40*spread,p[i+1]+sin(j*39)*39*spread,20-depth*f-46*spread);
-      const r=(j%7===0?1.55:.88)*max(1,width*.72);
-      circle(v[0],v[1],r,mint,weight*spread*(.35+.23*cos(j+.9*t)));
-    }
-    // A stack of translucent slices separates, then recombines. Reinforce
-    // only the leading rim to keep the negative spaces of both glyphs clear.
-    const stepCount=width>1.5 ? 7 : 10;
-    const front=19;
-    for (let j=stepCount;j>=0;j--){
-      const f=j/stepCount;
-      shape(front-depth*f,0,4);
-      if(j===stepCount) {
-        finish(wall,.96);
-        edge('#7cf6fa',1.22,.76);
-      } else if(j>0){
-        if(j%4===1)finish(wall,.86);
-        edge(j%3===0?'#6fefe6':'#39b6d4',j%3===0?.92:.68,
-          .22+.29*(.5+.5*cos(j*.85+t*2))+.19*expand);
+    pen.translate(x-size/2,y-size*.28);
+    pen.scale(size/200,size/200);
+    pen.lineJoin='miter';
+    pen.lineCap='butt';
+    pen.lineWidth=2.3;
+    pen.strokeStyle='#bdcfce';
+    // Trace once as the strands arrive, then leave only the small terminal alive.
+    const progress=ease(clamp(t/1.25));
+    for(let i=0;i<strokes.length;i++){
+      const {length,curve}=strokes[i];
+      const u=i===0 ? clamp(progress*1.85) : i===1 ? clamp((progress-.32)*4) : clamp((progress-.57)/.43);
+      pen.globalAlpha=weight;
+      if(u<1){
+        pen.globalAlpha=weight*.25;
+        pen.stroke(curve);
+        pen.globalAlpha=weight;
+        pen.setLineDash([u*length,length+3]);
       }
+      if(u>0)pen.stroke(curve);
+      pen.setLineDash([]);
     }
-    // Draw the neural lattice inside the glass only. Coordinates are seeded
-    // in object space so the connections never slide across the front face.
-    finish(frost,.98);
-    pen.save();
-    pen.clip('evenodd');
-    const gap=22;
-    pen.beginPath();
-    for(let j=-5;j<5;j++){
-      for(let i=-11;i<=11;i++){
-        const u=(i+.48*(j&1))*gap+5*sin(i*12+j*7), v=j*19+6*cos(i*3-j*17);
-        const p=project(u,v,front), x0=p[0],y0=p[1];
-        for(let k=0;k<3;k++){
-          const m=i+(k===0?1:k===1?0:(j%2===0?-1:1));
-          const n=j+(k===0?0:1);
-          project((m+.48*(n&1))*gap+5*sin(m*12+n*7),n*19+6*cos(m*3-n*17),front);
-          pen.moveTo(x0,y0);pen.lineTo(p[0],p[1]);
-        }
-      }
-    }
-    edge('#cbffff',.63,.28);
-    for(let j=-4;j<=4;j++){
-      for(let i=-11;i<=11;i++){
-        const u=(i+.48*(j&1))*gap+5*sin(i*12+j*7), v=j*19+6*cos(i*3-j*17);
-        const p=project(u,v,front);
-        const light=.5+.5*sin(i*13+j*.93-t*1.94);
-        circle(p[0],p[1],.72+light*.78,bright,weight*(.36+.56*light));
-      }
-    }
-    pen.globalAlpha=weight;pen.fillStyle=flare;pen.fillRect(-292,-153,584,306);
-    pen.restore();
-    shape(front,3,4);finish(dot);
-    edge('#ecffff',1.7,.75);
-    shape(front,0,3);
-    edge('#021b34',6,.39);
-    edge(bevel,3.7,1);
-    edge('#effffd',.84,.75);
-    // Counter-propagating light travels along the bevels.
-    for(let j=0;j<3;j++){
-      const path=faces[j];
-      const u=(t*(j===0?.232:j===1?.29:.162)+.51*j+.09)%1;
-      const n=path.length/2;
-      const head=u*n;
-      for(let k=0;k<11;k++){
-        const index=(Math.floor(head)-k+n)%n;
-        const a=2*index, b=(a+2)%path.length;
-        pen.beginPath();pen.moveTo(path[a],path[a+1]);pen.lineTo(path[b],path[b+1]);
-        edge(k<5?'#fff':mint,3.6,(1-k/11)*.87);
-      }
-      const a=2*floor(head), b=(a+2)%path.length, f=head-floor(head);
-      star(mix(path[a],path[b],f),mix(path[a+1],path[b+1],f),2.3,.93);
-    }
-    const [dx,dy]=project(204,63,front+4);
-    const glow=pen.createRadialGradient(dx,dy,3,dx,dy,53);
-    glow.addColorStop(0,'#ffffff');glow.addColorStop(.32,'#8effde7a');glow.addColorStop(1,'#67ffdb00');
-    circle(dx,dy,53,glow,weight*(.15+.82*heat));
+    const pulse=.5+.5*cos(t*tau/5.6);
+    circle(137,56,3.8+.55*pulse,'#7de5cc',weight*ease(clamp((progress-.9)*10)));
     pen.restore();
   }
 
@@ -956,9 +815,9 @@
   function place() {
     const {x,y,size}=pose;
     // Bucket dimensions to keep the backing store stable during a morph.
-    const span=pose.shape<.08 ? .53 : pose.shape>4.72 ? .85 : Math.abs(pose.shape-3)<.16 ? .66 : 1.08;
+    const span=pose.shape<.08 ? .53 : pose.shape>4.72 ? .62 : Math.abs(pose.shape-3)<.16 ? .66 : 1.08;
     const w=Math.ceil((size*1.22+18)/64)*64, h=Math.ceil((size*span+20)/48)*48;
-    const scale=min(devicePixelRatio||1,pose.shape<.08?2:1.55,Math.sqrt(340000/(w*h)));
+    const scale=min(devicePixelRatio||1,pose.shape>4.72 ? 2.4 : pose.shape<.08 ? 2 : 1.55,Math.sqrt(340000/(w*h)));
     const left=Math.round(x-w/2), top=Math.round(y-h/2);
     const pw=Math.round(w*scale), ph=Math.round(h*scale);
     if (!tile || tile.w!==w || tile.h!==h || live.width!==pw || live.height!==ph) {
@@ -1000,7 +859,7 @@
       last=y;
       const prior=pose?.shape ?? 0;
       pose=locate(y);
-      if (prior<4.72 && pose.shape>=4.72) markStart=seconds;
+      if (prior<4.72 && pose.shape>=4.72) markStart=paused ? seconds-1.25 : seconds;
       if (Math.abs(prior-3)>.15 && Math.abs(pose.shape-3)<=.15) networkStart=seconds;
       paint(y,pose);
       place();
@@ -1014,7 +873,7 @@
       const focusing=pose.shape<.08 && (blink(seconds+.09)<1 || seconds-cursorAt<.42 ||
         looks.some(([at])=>Math.abs(seconds%16-at-.12)<.22));
       const rate=focusing ? 38 : pose.shape<.08 ? 14 :
-          pose.shape>4.72 ? (seconds-markStart<1.6 || seconds-pointed<.35 ? 30 : width<620 ? 13 : 16) :
+          pose.shape>4.72 ? (seconds-markStart<1.5 ? 30 : 8) :
           width<620 ? 16 : 21;
       sleep=setTimeout(request,1000/rate-8);
     }
