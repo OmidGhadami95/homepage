@@ -34,9 +34,9 @@
     for (let i=0;i<53;i++) for(let j=0;j<158;j++) {
       const t = i/52, a=j/157;
       const x = 610*a + 20*Math.sin(t*4+a*7);
-      const y = 313-80*a+75*Math.sin(a*7 + .25 + 1.95*t) + (t-.5)*139;
-      const size = .5+1.8*Math.pow(Math.sin(t*Math.PI),.6);
-      backdrop.globalAlpha = clamp(Math.min(a,1-a)*8)*clamp(Math.min(x,610-x)/80)*(.28+.6*Math.sin(t*Math.PI));
+      const y = 293-75*a+88*Math.sin(a*8.8 - .5 + 1.4*t) + (t-.5)*97 + 40*Math.cos(6*a + 3*t);
+      const size = .45+1.35*Math.pow(Math.sin(t*Math.PI),.6);
+      backdrop.globalAlpha = clamp(Math.min(a,1-a)*8)*clamp(Math.min(x,610-x)/80)*(.16+.69*Math.sin(t*Math.PI));
       backdrop.fillRect(x,y,size,size);
     }
     for (let i=0;i<1600;i++){

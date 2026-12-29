@@ -38,7 +38,7 @@
 .bi-arrows-expand-vertical::before { content: "\f695"; }
 .bi-arrows::before { content: "\f6a2"; }
 .bi-copy::before { content: "\f759"; }
-:root{--paper:#fafaf7;--ink:#14151a;--text:#36383e;--blue:#224ded;--muted:#62646c;--soft:#efefea;--line:#d8d9d6;--serif:Instrument,Georgia,serif;--sans:DM,Arial,sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--header:86px;scroll-padding-top:var(--header);scroll-behavior:smooth}
+:root{--paper:#fafaf7;--ink:#14151a;--text:#36383e;--blue:#224ded;--muted:#62646c;--soft:#efefea;--line:#d8d9d6;--serif:Instrument,Georgia,serif;--sans:DM,Arial,sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--header:82px;scroll-padding-top:var(--header);scroll-behavior:smooth}
 [data-theme=dark]{color-scheme:dark;--paper:#12151b;--ink:#fbfbf8;--text:#d6d8e0;--blue:#94afff;--muted:#aeb3c0;--soft:#20232d;--line:#343a46}
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p,figure,ul,dl,dd{margin:0}
@@ -64,12 +64,12 @@ nav a[aria-current]:after{content:'';position:absolute;inset:auto 0 4px;height:1
 .actions #menu{display:none}
 .cv{background:var(--ink);color:var(--paper);font-size:14px;font-weight:550;letter-spacing:-.01em;gap:12px;padding:11px 20px;border-radius:50px}
 .cv:hover{background:var(--blue);color:var(--paper)}
-.hero{position:relative;display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(525px,42.8vw,615px);padding:40px 0}
+.hero{position:relative;display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(525px,41vw,592px);padding:40px 0}
 .intro{position:relative;z-index:2}
 .eyebrow{color:var(--blue);text-transform:uppercase;font:500 12px/1.5 var(--mono);letter-spacing:.105em;gap:12px}
 .eyebrow b{background:var(--blue);width:9px;height:9px;border-radius:50%}
 h1,h2,h3{font:400 1em/1.06 var(--serif)}
-h1{font-size:clamp(76px,8.2vw,116px);letter-spacing:-.045em;line-height:1.12;margin:14px 0 23px}
+h1{font-size:clamp(76px,8vw,112px);letter-spacing:-.045em;line-height:1.12;margin:14px 0 23px}
 h1 em{font-weight:400;letter-spacing:-.042em}
 .intro p{max-width:535px;width:94%;font-size:clamp(17px,1.4vw,20px);line-height:1.6;letter-spacing:-.012em;color:var(--text)}
 .intro p+p{margin-top:12px}
@@ -126,7 +126,7 @@ h2{font-size:clamp(42px,4.2vw,62px);letter-spacing:-.035em}
 .portrait.ready .grip{position:absolute;left:var(--split);bottom:7%;transform:translateX(-50%);display:grid;place-items:center;border-radius:100%;width:34px;height:34px;color:var(--paper);background:var(--blue);font-size:19px;pointer-events:none;box-shadow:0 0 0 2px var(--paper)}
 .grip:before{content:'';position:absolute;bottom:100%;height:clamp(250px,30vw,410px);width:1px;background:var(--blue);opacity:.65}
 .portrait input:focus-visible+.grip{outline:2px solid var(--ink);outline-offset:4px}
-@media(min-width:841px){.portrait{width:115%;margin-left:-5%}}
+@media(min-width:841px){.portrait{width:113%;margin-left:-5%}}
 @media(max-width:840px){.grip:before{height:min(64vw,350px)}}
 .intro strong{font-weight:580;color:var(--ink)}
 .portrait{container-type:inline-size}
@@ -201,7 +201,7 @@ canvas[data-art]{display:block;width:100%;height:135px;margin-bottom:24px}
 .track article:last-child{padding-bottom:0}
 .track h4,.extra summary{font:550 19px/1.38 var(--sans);letter-spacing:-.023em}
 .track p{color:var(--text);margin-top:4px;max-width:70ch}
-.track time{position:absolute;right:0;top:5px;color:var(--muted);font:13px/1.45 var(--mono)}
+.track .date{position:absolute;right:0;top:5px;color:var(--muted);font:13px/1.45 var(--mono)}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:after{font:16px/1 Symbols;content:"\f64d";display:inline-block;vertical-align:middle;color:var(--blue);margin-left:8px}
@@ -227,7 +227,7 @@ details[open]>summary:after{content:"\f63b"}
 @media(max-width:850px){
  .track{grid-template-columns:1fr;gap:24px}
  .track article{padding-right:0}
- .track time{display:block;position:static;margin-bottom:5px;color:var(--blue)}
+ .track .date{display:block;position:static;margin-bottom:5px;color:var(--blue)}
  .extra summary,.track h4{font-size:18px}
  #contact{padding-top:40px}
  .end{font-size:13px}
