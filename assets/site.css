@@ -93,7 +93,7 @@ h2{font-size:clamp(42px,4.2vw,62px);letter-spacing:-.035em}
 @media(max-width:840px){
  .actions #menu{display:grid;font-size:25px}
  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:12px 5% 24px;box-shadow:0 18px 20px #0001;border-bottom:1px solid var(--line)}
- nav.open{display:grid;gap:0;justify-items:start;font-size:19px}
+ nav.open{max-height:calc(100vh - var(--header));max-height:calc(100dvh - var(--header));overflow-y:auto;display:grid;gap:0;justify-items:start;font-size:19px}
  .hero{grid-template-columns:1fr;padding-block:52px 28px}
  .intro p{width:100%;max-width:590px;font-size:18px}
  .portrait{width:min(100%,480px);margin:20px auto 0}
@@ -123,11 +123,11 @@ h2{font-size:clamp(42px,4.2vw,62px);letter-spacing:-.035em}
 .portrait input{position:absolute;inset:0;appearance:none;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .portrait input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
 .portrait input::-moz-range-thumb{width:1px;height:100%;border:0}
-.portrait.ready .grip{position:absolute;left:var(--split);bottom:7%;transform:translateX(-50%);display:grid;place-items:center;border-radius:100%;width:34px;height:34px;color:var(--paper);background:var(--blue);font-size:19px;pointer-events:none;box-shadow:0 0 0 2px var(--paper)}
+.portrait.ready .grip{position:absolute;left:clamp(18px,var(--split),calc(100% - 18px));bottom:7%;transform:translateX(-50%);display:grid;place-items:center;border-radius:100%;width:34px;height:34px;color:var(--paper);background:var(--blue);font-size:19px;pointer-events:none;box-shadow:0 0 0 2px var(--paper)}
 .grip:before{content:'';position:absolute;bottom:100%;height:clamp(250px,30vw,410px);width:1px;background:var(--blue);opacity:.65}
 .portrait input:focus-visible+.grip{outline:2px solid var(--ink);outline-offset:4px}
 @media(min-width:841px){.portrait{width:113%;margin-left:-5%}}
-@media(max-width:840px){.grip:before{height:min(64vw,350px)}}
+
 .intro strong{font-weight:580;color:var(--ink)}
 .portrait{container-type:inline-size}
 .grip:before{height:calc(75cqw - 25px)}

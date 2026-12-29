@@ -17,9 +17,16 @@ function toggleMenu(show) {
   nav.classList.toggle('open', show);
   menu.setAttribute('aria-expanded', String(show));
   menu.firstElementChild.className = show ? 'bi bi-x-lg' : 'bi bi-list';
+  if (show) nav.querySelector('a').focus({preventScroll:true});
 }
 menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
-document.addEventListener('click', e => {if (!menu.contains(e.target)) toggleMenu(false)});
+function closeOutside(event) {
+  if (nav.classList.contains('open') && !menu.contains(event.target) && !nav.contains(event.target)) toggleMenu(false);
+}
+document.addEventListener('focusin', closeOutside);
+document.addEventListener('click', closeOutside);
+nav.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false) });
+matchMedia('(min-width: 841px)').addEventListener('change',()=>toggleMenu(false));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && nav.classList.contains('open')) {toggleMenu(false); menu.focus()}
 });
