@@ -116,6 +116,10 @@ try {
 <script defer src="../assets/prism.js?v=1"></script>
 <link rel="stylesheet" href="signatures.css">
 <script type="module">
+  // Reserve the four mobile chapter illustrations before the browser
+  // resolves #contact, even when the animation modules load slowly.
+  const scene = document.getElementById('signal-scene');
+  scene.hidden = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print').matches;
   if (new URLSearchParams(location.search).get('style') === '3') {
     document.title = 'Omid Ghadami · Brush';
     await import('../assets/signal.js?v=brush1');
