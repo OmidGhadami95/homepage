@@ -37,3 +37,33 @@ filters.addEventListener('click',event=>{
   document.querySelector('#count').textContent = count+' published '+(count===1?'paper':'papers')+
     (document.querySelector('.submission').hidden?'':' and one submitted manuscript');
 });
+
+const copyButton = document.querySelector('#copy');
+const copied = document.querySelector('#copied');
+if (navigator.clipboard?.writeText) copyButton.hidden=false;
+let clearFeedback;
+copyButton.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(document.querySelector('.address a').textContent);
+    copied.textContent='Copied';
+  } catch {
+    copied.textContent='Select the address to copy it manually.';
+  }
+  clearTimeout(clearFeedback);
+  clearFeedback=setTimeout(()=>{copied.textContent=''},3500);
+};
+const sections = Array.from(nav.querySelectorAll('a')).map(link=>[link,document.querySelector(link.hash)]);
+function highlight(){
+  const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight-3;
+  let active = sections[0][0];
+  for(const [link,section] of sections) {
+    if (nearEnd || section.getBoundingClientRect().top < 140) active=link;
+  }
+  for(const [link] of sections){
+    if(link===active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('resize',highlight);
+highlight();
