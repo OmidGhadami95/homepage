@@ -1,4 +1,4 @@
-import {createBrush} from './brush.js';
+import {createBrush} from './brush.js?v=brush3';
 // Position shapes the drawing. A separate clock animates its highlights.
 (() => {
   'use strict';
@@ -103,7 +103,9 @@ import {createBrush} from './brush.js';
     nib=brush.layout();
     if(!nib)return false;
     const stacked=nib.top>=rect(document.querySelector('.address')).y+40;
-    const dock=min(end,max(y(experience)+1,nib.bottom-height+9));
+    // Keep the pen ready while the last part of Contact scrolls in.
+    // Starting as soon as the canvas fits can leave slow readers with a blank footer.
+    const dock=min(end,max(y(experience)+1,nib.bottom-height+9,end-min(42,.05*height)));
     const run=min(max(1,(dock-y(experience))*.35),max(145,min(340,(height-bar)*.34)));
     const gate=dock-run;
     const size=min(nib.width*1.05,(height-bar)*.57);
@@ -117,7 +119,7 @@ import {createBrush} from './brush.js';
     if(spare>300){
       key(y(experience)+spare*.72,4.09,railX,mid,small);
     }
-    key(gate,4.15,startX,startY,gateSize);
+    key(gate,4.10,startX,startY,gateSize);
     protection = masks();
     layoutDirty = false;
     return true;
@@ -142,8 +144,10 @@ import {createBrush} from './brush.js';
   function leadIn(row,u,out) {
     const v=1-u, a=v*v*v, b=3*v*v*u, c=3*v*u*u;
     const f=row*tau/rows;
-    out[0]=a*(.36+.09*sin(f)) - b*(.13+.07*cos(f)) - c*.14;
-    out[1]=a*(-.38+.08*cos(f)) - b*.37 + c*.335;
+    // Approach entirely from below the baseline of the first point.
+    // The control point follows the direction of the actual slanted brush.
+    out[0]=-a*(.30+.045*sin(f))-b*(.165+.036*cos(f))-c*.12*nib.slope;
+    out[1]= a*(.225+.048*cos(f))+b*(.20+.034*sin(f))+c*.12;
     out[2]=.085*sin(f)*v*v;
   }
   function point(stage,j,t,phase,xyz) {
@@ -388,8 +392,7 @@ import {createBrush} from './brush.js';
     hide('h1,.section-head h2,#contact h2,.track h3',.58,4,true);
     hide('.identity img,.identity>div,.desk,.more,.back,.profiles a,.go,.project-list i,.filters button,.address a,#copy,#copied,.end',.98,6);
     hide('.intro p,.interests li,#interest-title,.topic,.topics h3,.topics p,.paper h3,.paper p,.meta,.byline,.submission,.project-list h3,.project-list p,.track h4,.track p,.date,summary,.extra ul,#contact p',.91,5,true);
-    hide('.sf-story,.sf-chart,.volume figcaption,.lab-note h2,.lab-note p,.lab-note button',.96,4);
-    hide('#volume-art',.9,2);
+    hide('.sf-story,.sf-chart,.lab-note h2,.lab-note p,.lab-note button',.96,4);
     hide('canvas[data-art]',.65,0);
     return scale;
   }
@@ -739,12 +742,11 @@ import {createBrush} from './brush.js';
   // Scroll carries the loop down from Experience. The last fraction plays
   // automatically, so fast wheel input and a direct #contact get the same
   // continuous approach, even if the browser skipped every in-between frame.
-  const release=.65;
-  let landing=null, inkMs=-1,offset=null;
+  const release=.58;
+  let landing=null, inkMs=-1;
   function journey(y) {
     const {gate,dock,run,size,stacked,startX,startY,gateSize}=route;
     inkMs=-1;
-    offset=null;
     const tipY=nib.y-y;
     if(landing && (y<gate || nib.top-y>=height+1)){
       landing=null;
@@ -753,7 +755,7 @@ import {createBrush} from './brush.js';
     if(y<gate)return locate(y);
     if(!landing && y>=dock-.75){
       const from=clamp((last-gate)/run)*release;
-      const flight=.45+.38*(1-from/release);
+      const flight=.38+.36*(1-from/release);
       // Arriving with motion already paused shows the finished lettering.
       // Pausing mid-flight simply holds the existing clock at its current pose.
       landing={from,flight,start:seconds-(paused ? flight+brush.written : 0)};
@@ -765,39 +767,32 @@ import {createBrush} from './brush.js';
       const time=clamp(elapsed/flight);
       p=mix(from,1,mix(time,ease(time),.56));
       inkMs=(elapsed-flight)*1000;
-      if(inkMs>=0)offset=brush.write(inkMs);
+      if(inkMs>=0)brush.write(inkMs);
     }
     const f=ease(p);
     // In the stacked layout keep the knot in the right margin until the
     // signature clears the email. Unwind across the open space below it.
-    const side=stacked ? ease(clamp((p-.39)/.61)) : f;
+    const side=stacked ? ease(clamp((p-.30)/.62)) : f;
     const anchor=mix(min(height-25,tipY),tipY,ease(clamp((p-.44)/.56)));
-    return {x:mix(startX,nib.x,side)+size*.07*sin(PI*p),
-      y:mix(startY,anchor,f)-size*.12*sin(PI*p),
-      size:mix(gateSize,size,f),shape:4.15+.85*p};
+    const rise=size*.069*sin(PI*p);
+    return {x:mix(startX,nib.x,side)-rise*nib.slope,
+      y:mix(startY,anchor,f)+rise,
+      size:mix(gateSize,size,f),shape:4.10+.90*p};
   }
 
-  // A bright strand becomes the tip. Keep the end attached to the first
-  // ink for a few frames while the tail slides into the brush.
-  function feed(shape) {
-    const approach=ease(clamp((shape-4.19)/.55));
-    if(!approach)return;
-    const amount=ease(clamp(inkMs/190));
-    const u=1-.49*(1-ease(clamp((shape-4.4)/.6)));
-    const power=approach*(1-amount);
-    if(power<.001)return;
-    for(let i=0;i<4;i++){
-      const row=6+9*i;
-      segment(row,amount*u,u,power*.3,color,1.05);
+  // Let the same projected strands taper to the first Brush point. Pull
+  // their tails in before the pen starts so no second mark covers the O.
+  function gather(shape) {
+    const power=ease(clamp((shape-4.30)/.41));
+    if(!power)return;
+    const lift=ease(clamp((shape-4.67)/.33));
+    // The last few pixels retract into the nib in the first two frames.
+    // This keeps the very thin opening of the O visible on low-DPI screens.
+    const tail=lift*lift*(.89+.11*clamp(inkMs/40));
+    for(let row=3;row<rows;row+=6){
+      segment(row,tail,1,power*(1-lift)*.38,color,1);
     }
-    const tail=clamp(u-.4*(1-amount));
-    segment(15,tail,u,power*.90,'#c8dff2',1.62);
-    const tx=along(px,15,u),ty=along(py,15,u);
-    const x=tx+(offset?.x||0),y=ty+(offset?.y||0);
-    const r=2.5-.8*approach;
-    circle(x,y,r*3.6,'#82f5ee',power*.13);
-    circle(x,y,r*1.76,'#a7f2ed',power*.32);
-    circle(x,y,r,'#ecffff',power);
+    segment(15,tail,1,power*.94,nib.color,1.6-.6*lift);
   }
 
   function artwork(time) {
@@ -815,7 +810,7 @@ import {createBrush} from './brush.js';
     if (fold>0) surface(time,fold);
 
     const final=ease(clamp((shape-4.35)/.53));
-    if(shape>4.19)feed(shape);
+    if(shape>4.30)gather(shape);
     const inBetween=(1-min(1,lens+words+neural+maps+fold))*(1-final);
     if (inBetween>.002) {
       for (let j=0;j<4;j++) {
@@ -864,8 +859,6 @@ import {createBrush} from './brush.js';
     pen.clearRect(left,top,w,h);
     pen.save();
     artwork(time);
-    // The last pose sits in a reserved, empty slot. It needs no text mask.
-    if (pose.shape===5){pen.restore();return;}
     pen.globalAlpha=1;
     pen.globalCompositeOperation='destination-out';
     pen.drawImage(veil,left*protection,(top+last)*protection,w*protection,h*protection,left,top,w,h);
@@ -887,7 +880,7 @@ import {createBrush} from './brush.js';
     pose=next;
     last=y;
     if(Math.abs(prior-3)>.15 && Math.abs(pose.shape-3)<=.15)networkStart=seconds;
-    if(inkMs>=190){
+    if(inkMs>=40){
       if(canvas.style.opacity!=="0"){
         canvas.style.opacity=live.style.opacity="0";
         ctx.clearRect(0,0,width,height);

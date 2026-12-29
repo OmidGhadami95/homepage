@@ -339,7 +339,6 @@ details[open]>summary:after{content:"\f63b"}
   to{clip-path:circle(145vmax at var(--reveal-x) var(--reveal-y))}
 }
 :root[data-still]{scroll-behavior:auto}
-.volume[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){
  :root:not([data-still]) nav a[aria-current]{animation:arrive .26s cubic-bezier(.2,.72,.25,1)}
 }

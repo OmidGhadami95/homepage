@@ -1,12 +1,12 @@
-/* Prism — large type and a hand-rotatable point model. */
+/* Prism */
 @media screen {
 html[data-design=prism]{
  --ink:#0a2327;--paper:#f0f7f5;--soft:#dfedeb;--text:#29454e;--muted:#466468;
- --blue:#006e69;--line:#bdd4d1;--fog:#8dd9cc54;--high:#004742;--tone:#174d51;
+ --blue:#006e69;--line:#bdd4d1;--fog:#8dd9cc54;--high:#004742;
 }
 html[data-design=prism][data-theme=dark]{
  --ink:#eff9f8;--paper:#080e13;--soft:#142129;--text:#c8d6dc;--muted:#99b0bf;
- --blue:#75f4d9;--line:#253840;--fog:#0f8e8124;--high:#b0fff0;--tone:#75aec9;
+ --blue:#75f4d9;--line:#253840;--fog:#0f8e8124;--high:#b0fff0;
 }
 [data-design=prism] .mark{font-weight:790}
 [data-design=prism] nav{background:transparent;border-color:transparent}
@@ -23,22 +23,20 @@ html[data-design=prism][data-theme=dark]{
 [data-design=prism] .identity img{width:68px;height:68px;box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--line)}
 [data-design=prism] .intro p{font-size:clamp(16px,1.24vw,18px);max-width:46ch}
 [data-design=prism] .intro p+p{margin-top:9px}
+[data-design=prism] .bio p{text-wrap:balance}
+[data-design=prism] .bio p a{display:inline-block}
 [data-design=prism] #interest-title{color:var(--muted)}
 [data-design=prism] .interests li:before{background:var(--blue);border-radius:0;width:4px;height:4px}
 [data-design=prism] .profiles{margin-top:24px}
 [data-design=prism] .profiles a:hover{color:var(--blue)}
-.volume{position:relative;min-width:0;isolation:isolate;display:flex;flex-direction:column;align-self:center}
-.volume::before{position:absolute;content:'';pointer-events:none;inset:0;background:radial-gradient(circle at center,var(--tone) .8px,transparent .95px) center/21px 21px;mask-image:radial-gradient(ellipse 66% 66% at center,#000,transparent);opacity:.3;z-index:-1}
-#volume-art{width:100%;aspect-ratio:1.24;display:block;cursor:grab;touch-action:pan-y;outline-offset:-5px}
-#volume-art:active{cursor:grabbing}
-.volume figcaption,.rotate-hint,.views{display:flex;align-items:center}
-.volume figcaption{justify-content:space-between;gap:8px;margin:4px 3% 0;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}
-.rotate-hint{font:13px var(--mono);gap:8px;color:var(--text)}
-.views{gap:2px}
-.views button{color:var(--text);font-size:13px;font-weight:570;padding:9px 15px;border-radius:40px}
-.views button[aria-pressed=true]{color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.views button:hover{color:var(--blue)}
+@media(min-width:931px){
+ [data-design=prism] .hero{padding-top:clamp(56px,8vh,96px)}
+ [data-design=prism] .hero h1{margin-bottom:0}
+ [data-design=prism] .bio{padding-left:clamp(14px,3.2vw,56px)}
+ [data-design=prism] .bio p{font-size:clamp(17px,1.37vw,20px);max-width:48ch}
+}
 [data-design=prism] #playground,.lab-note{margin-top:clamp(58px,9vh,100px);padding-top:70px}
+.lab-note[hidden]{display:none}
 .lab-note{border-top:1px solid var(--line);padding-right:11%;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .lab-note h2{font:540 clamp(36px,3.95vw,56px)/1.04 var(--sans);letter-spacing:-.045em;text-wrap:balance}
 .lab-note p{color:var(--text);margin:22px 0;line-height:1.65;max-width:36ch}
@@ -65,7 +63,6 @@ html[data-design=prism][data-theme=dark]{
  .lab-note h2{max-width:17ch}
  .lab-note p{max-width:52ch;margin-bottom:0}
  .lab-note button{display:none}
- .volume{margin:14px auto 28px;width:min(100%,600px)}
 }
 @media(max-width:620px){
  [data-design=prism] .hero{padding-block:32px 48px}
@@ -73,13 +70,10 @@ html[data-design=prism][data-theme=dark]{
  [data-design=prism] .hero h1{font-size:clamp(52px,17vw,82px);margin:24px 0 18px}
  [data-design=prism] h1 em{display:block}
  [data-design=prism] .hero .profiles{margin-top:15px}
- .volume figcaption{margin-inline:0;justify-content:center}
- .rotate-hint{width:100%;justify-content:center}
- .views button{font-size:14px;padding:10px clamp(7px,2.7vw,12px);min-height:44px}
  [data-design=prism] #contact h2{font-size:clamp(33px,9vw,54px)}
 }
 }
-@media print{.volume,.lab-note{display:none!important}}
+@media print{.lab-note{display:none!important}}
 
 .mark{padding:0;display:flex;align-items:center;min-height:36px}
 .ink-header{width:60px;height:43px;display:block;pointer-events:none}

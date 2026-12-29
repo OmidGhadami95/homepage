@@ -265,7 +265,7 @@
   }
   let opener;
   const launch = document.querySelector('.play-link');
-  launch.onclick = expand.onclick = event => {
+  function toggleStudio(event) {
     if (studio.open) return studio.close();
     opener = event.currentTarget;
     holder.style.height = holder.offsetHeight + 'px';
@@ -274,7 +274,10 @@
     studio.showModal();
     expand.focus({preventScroll:true});
     paint();
-  };
+  }
+  launch.onclick = expand.onclick = toggleStudio;
+  const inlineLaunch = document.querySelector('.lab-note button');
+  if (inlineLaunch) inlineLaunch.onclick = toggleStudio;
   studio.onclose = () => {
     holder.append(lab);
     holder.style.height = '';

@@ -109,19 +109,19 @@
 <script defer src="../assets/core.js"></script>
 <script defer src="../assets/plot.js"></script>
 <script defer src="../assets/network.js"></script>
-<script defer src="../assets/lab.js"></script>
+<script defer src="../assets/lab.js?v=launch2"></script>
 <script defer src="../assets/draw.js"></script>
 <link rel="stylesheet" href="../assets/experiment.css">
 <script defer src="../assets/experiment.js"></script>
 <noscript><style>
-  .actions #theme,canvas[data-art],.play-link,#playground{display:none!important}
+  .actions #theme,canvas[data-art],.play-link,.lab-note,#playground{display:none!important}
   .topics article{display:block}
   .hero{display:block}
   .intro p{max-width:720px}
 </style></noscript>
 <link rel="stylesheet" href="folio.css">
-<link rel="stylesheet" href="prism.css">
-<script defer src="prism.js"></script>
+<link rel="stylesheet" href="prism.css?v=clean3">
+<script defer src="prism.js?v=clean3"></script>
 </head>
 <body>
 <canvas id="signal-scene" aria-hidden="true" hidden></canvas>
@@ -180,17 +180,11 @@
         <a href="https://www.linkedin.com/in/omid-ghadami"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
       </div>
     </div>
-    <figure class="volume" hidden aria-label="Interactive three-dimensional neural network illustration">
-      <canvas id="volume-art" tabindex="0" role="img" aria-label="Rotatable model. Drag or use the arrow keys to rotate."></canvas>
-      <figcaption>
-        <span class="rotate-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 14c-6-4 0-8 7-8s13 4 7 8c-3 2-8 3-13 1m4-3-4 3 4 4"/></svg>Drag to rotate</span>
-        <div class="views" role="group" aria-label="Model geometry">
-          <button aria-pressed="true">Network</button>
-          <button aria-pressed="false">Surface</button>
-          <button aria-pressed="false">Orbit</button>
-        </div>
-      </figcaption>
-    </figure>
+    <div class="lab-note" hidden>
+      <h2>What changes when one neuron goes silent?</h2>
+      <p>Choose a dataset and train the network. Tap a neuron to mute it, then watch the boundary between the two classes shift.</p>
+      <button type="button" aria-haspopup="dialog">Expand playground ↗</button>
+    </div>
     <div id="playground">
       <div id="lab" role="region" aria-labelledby="lab-title">
         <div class="lab-head">

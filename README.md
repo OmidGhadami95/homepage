@@ -16,9 +16,9 @@ The drawing uses Canvas 2D. Its geometry comes from the actual section positions
 
 Scrolling schedules one frame at a time. At rest, a smaller canvas animates only the local illustration. The pause button freezes the clock. Training, open dialogs and hidden tabs suspend automatic rendering.
 
-At Contact, the strands of the folded surface converge at the first point of the O, measured from the Brush lettering in `assets/brush.js`. The tip of the last strand follows the pen as it begins to write. One clock controls the approach, strokes, single glint and fade. The animation stops until the signature leaves the viewport and returns. Reduced motion shows a static signature. The header uses a heavier version of the same strokes.
+At Contact, the strands of the folded surface converge at the first point of the O, measured from the Brush lettering in `assets/brush.js`. The final strands narrow along the tangent of the first stroke and end as the pen starts writing. One clock controls the approach, strokes, single glint and fade. The animation stops until the signature leaves the viewport and returns. Reduced motion shows a static signature. The header uses a heavier version of the same strokes.
 
-The interactive figure at the top uses a separate perspective renderer in `assets/prism.js`. Drag or press the arrow keys to rotate the model. Network, Surface and Orbit project the same 1,000 points in different arrangements. The figure stops rendering automatically when it leaves the viewport. Prism is served at the canonical site URL. The three earlier alternatives in `preview/` retain their own styles, scripts and noindex directive.
+The introduction places the name alongside the biography on wide screens. The trainable playground follows on its own row. Prism is served at the canonical site URL. The three earlier alternatives in `preview/` retain their own styles, scripts and noindex directive.
 
 The chapter progression takes inspiration from [Scrollama](https://github.com/russellsamora/scrollama) and the shape transitions from [Cinematic Hero](https://github.com/mstyli04/cinematic-hero). The artwork and renderer are original and require no external scripts.
 

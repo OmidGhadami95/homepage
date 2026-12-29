@@ -102,18 +102,17 @@ try {
 <script defer src="../assets/core.js"></script>
 <script defer src="../assets/plot.js"></script>
 <script defer src="../assets/network.js"></script>
-<script defer src="../assets/lab.js"></script>
+<script defer src="../assets/lab.js?v=launch2"></script>
 <script defer src="../assets/draw.js"></script>
 <link rel="stylesheet" href="../assets/experiment.css">
 <script defer src="../assets/experiment.js"></script>
 <noscript><style>
-  .actions #theme,canvas[data-art],.play-link,#playground,.signature,.ink-header{display:none!important} .mark::after{content:"OG"}
+  .actions #theme,canvas[data-art],.play-link,.lab-note,#playground,.signature,.ink-header{display:none!important} .mark::after{content:"OG"}
   #research .topics article{display:block}
   html[data-design] #about-me .hero{display:block}
   .intro p{max-width:720px}
 </style></noscript>
-<link rel="stylesheet" href="../assets/prism.css?v=2">
-<script defer src="../assets/prism.js?v=1"></script>
+<link rel="stylesheet" href="../assets/prism.css?v=clean3">
 <link rel="stylesheet" href="signatures.css">
 <script type="module">
   // Reserve the four mobile chapter illustrations before the browser
@@ -122,7 +121,7 @@ try {
   scene.hidden = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active), print').matches;
   if (new URLSearchParams(location.search).get('style') === '3') {
     document.title = 'Omid Ghadami · Brush';
-    await import('../assets/signal.js?v=brush1');
+    await import('../assets/signal.js?v=brush3');
   } else {
     await Promise.all([import('./scenes.js'),import('./ink.js')]);
   }
@@ -168,6 +167,8 @@ try {
         <div class="place">Norfolk, Virginia</div></div>
       </div>
       <h1 id="name">Omid <em>Ghadami</em><span>.</span></h1>
+    </div>
+    <div class="intro bio">
       <p>I’m a Ph.D. student in Electrical and Computer Engineering at <a href="https://www.odu.edu/ece">Old Dominion University</a>.</p>
       <p>I study how vision and language models respond to missing or unreliable evidence.</p>
       <div class="interests">
@@ -187,17 +188,11 @@ try {
         <a href="https://www.linkedin.com/in/omid-ghadami"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
       </div>
     </div>
-    <figure class="volume" hidden aria-label="Interactive three-dimensional neural network illustration">
-      <canvas id="volume-art" tabindex="0" role="img" aria-label="Rotatable model. Drag or use the arrow keys to rotate."></canvas>
-      <figcaption>
-        <span class="rotate-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 14c-6-4 0-8 7-8s13 4 7 8c-3 2-8 3-13 1m4-3-4 3 4 4"/></svg>Drag to rotate</span>
-        <div class="views" role="group" aria-label="Model geometry">
-          <button aria-pressed="true">Network</button>
-          <button aria-pressed="false">Surface</button>
-          <button aria-pressed="false">Orbit</button>
-        </div>
-      </figcaption>
-    </figure>
+    <div class="lab-note">
+      <h2>What changes when one neuron goes silent?</h2>
+      <p>Choose a dataset and train the network. Tap a neuron to mute it, then watch the boundary between the two classes shift.</p>
+      <button type="button" aria-haspopup="dialog">Expand playground ↗</button>
+    </div>
     <div id="playground">
       <div id="lab" role="region" aria-labelledby="lab-title">
         <div class="lab-head">

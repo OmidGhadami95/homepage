@@ -381,8 +381,7 @@
     hide('h1,.section-head h2,.track h3',.58,4,true);
     hide('.identity img,.identity>div,.desk,.more,.back,.profiles a,.go,.project-list i,.filters button,.address a,#copy,#copied,.end',.98,6);
     hide('.intro p,.interests li,#interest-title,.topics h3,.topics p,.paper h3,.paper p,.meta,.byline,.submission,.project-list h3,.project-list p,.track h4,.track p,.date,summary,.extra ul,#contact p',.91,5,true);
-    hide('.sf-story,.sf-chart,.volume figcaption,.lab-note h2,.lab-note p,.lab-note button',.96,4);
-    hide('#volume-art',.9,2);
+    hide('.sf-story,.sf-chart,.lab-note h2,.lab-note p,.lab-note button',.96,4);
     hide('canvas[data-art]',.65,0);
     return scale;
   }

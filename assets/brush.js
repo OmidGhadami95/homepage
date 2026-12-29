@@ -79,7 +79,7 @@ export function createBrush() {
    }
    return {ribbon,length};
  }
- // One speed profile for the ribbon and the light at its moving tip.
+ // Keep the original Brush acceleration and deceleration at each pen lift.
  function inkIndex(stroke,u){
    return round((stroke.ribbon.length-1)*(u-.52*sin(u*PI*2)/(PI*2)));
  }
@@ -183,20 +183,15 @@ export function createBrush() {
    fit(signature);
    if(!pictures.has(signature))return null;
    const {dx,dy,scale,pen}=pictures.get(signature);
-   const [,,,,x,y]=pen[0].ribbon[0];
+   const [first,next]=pen[0].ribbon;
+   const [,,,,x,y]=first;
+   const slope=(next[4]-x)/(y-next[5]);
    const r=signature.getBoundingClientRect();
-   return {x:r.left+dx+scale*x,y:r.top+scrollY+dy+scale*y,
+   return {x:r.left+dx+scale*x,y:r.top+scrollY+dy+scale*y,slope,color:model.ink,
      top:r.top+scrollY,bottom:r.bottom+scrollY,width:r.width};
  }
  function write(ms){
    paint(signature,ms);
-   if(ms<0 || ms>180)return;
-   // Follow the very same point that closes the visible ribbon.
-   const {pen,scale}=pictures.get(signature);
-   const stroke=pen[0], u=clamp(ms/stroke.lengthMs);
-   const at=inkIndex(stroke,u);
-   const p=stroke.ribbon[at], first=stroke.ribbon[0];
-   return {x:scale*(p[4]-first[4]),y:scale*(p[5]-first[5])};
  }
  function fixed(){
    layout();
