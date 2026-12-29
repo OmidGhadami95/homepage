@@ -3,15 +3,26 @@ const nav = document.querySelector('#nav');
 const theme = document.querySelector('#theme');
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#12151b' : '#fafaf7';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
   theme.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   theme.firstElementChild.className = dark ? 'bi bi-sun' : 'bi bi-moon';
 }
 syncTheme();
-theme.onclick = () => {
+const canMove=()=>!root.hasAttribute('data-still') && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+function swapTheme() {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try {localStorage.setItem('og-theme', root.dataset.theme)} catch {}
   syncTheme();
+}
+let reveal;
+theme.onclick=()=>{
+  if (!document.startViewTransition || !canMove()) return swapTheme();
+  reveal?.skipTransition();
+  const rect=theme.getBoundingClientRect();
+  root.style.setProperty('--reveal-x',rect.left+rect.width/2+'px');
+  root.style.setProperty('--reveal-y',rect.top+rect.height/2+'px');
+  reveal=document.startViewTransition(swapTheme);
+  reveal.ready.catch(()=>{});
 };
 const filters = document.querySelector('.filters');
 const papers = Array.from(document.querySelectorAll('[data-topics]'));
@@ -19,9 +30,19 @@ filters.hidden=false;
 filters.addEventListener('click',event=>{
   const selected=event.target.closest('button');
   if(!selected) return;
+  if (selected.getAttribute('aria-pressed')==='true') return;
+  const positions=papers.map(p=>p.hidden ? null : p.getBoundingClientRect().top);
   const field=selected.dataset.filter;
   filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
   for (const paper of papers) paper.hidden = field!=='all' && !paper.dataset.topics.split(' ').includes(field);
+  if (canMove() && Element.prototype.animate) {
+    papers.forEach((row,i)=>{
+      if(row.hidden) return;
+      const dy=positions[i]===null?10:positions[i]-row.getBoundingClientRect().top;
+      row.animate([{opacity:positions[i]===null?0:.55,transform:'translateY('+Math.max(-34,Math.min(34,dy))+'px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:300,easing:'cubic-bezier(.23,1,.32,1)'});
+    });
+  }
   const count=papers.filter(e=> !e.hidden && e.tagName==='ARTICLE').length;
   document.querySelector('#count').textContent = count+' published '+(count===1?'paper':'papers')+
     (document.querySelector('.submission').hidden?'':' and one submitted manuscript');
@@ -70,6 +91,9 @@ copyButton.onclick = async () => {
     const progress = range <= 0 ? 0 : atEnd ? 1 : top / range;
     header.style.setProperty('--progress', progress.toFixed(5));
     if (active === current) return;
+    if (active && current) {
+      nav.style.setProperty('--arrival',current.offsetLeft<active.offsetLeft?'-10px':'10px');
+    }
     current?.removeAttribute('aria-current');
     active?.setAttribute('aria-current', 'location');
     current = active;

@@ -6,7 +6,7 @@ Research interests on [Google Scholar](https://scholar.google.com/citations?hl=e
 
 ## Running the site
 
-Serve the repository root with `python3 -m http.server 8000` and visit http://localhost:8000/. GitHub Pages serves the static files directly. All dependencies are local, including the fonts and their licenses in `assets/fonts/`. The site stores only the theme preference. Training data and user-added points stay in the browser.
+Serve the repository root with `python3 -m http.server 8000` and visit http://localhost:8000/. GitHub Pages serves the static files directly. All dependencies are local, including the fonts and their licenses in `assets/fonts/`. The homepage opens in the dark Prism theme and remembers color and motion preferences. Training data and user-added points stay in the browser.
 
 ## Scroll artwork
 
@@ -14,7 +14,11 @@ The background in `assets/signal.js` follows one drawing from a lens to a stack 
 
 The drawing uses Canvas 2D. Its geometry comes from the actual section positions, so filtering papers or opening the thesis changes the scroll distances. A low-resolution mask keeps strokes away from text and controls. When adding an interactive panel, include its selector in `masks()` if text runs across the drawing.
 
-Scrolling schedules one frame at a time. The drawing stops when the reader stops scrolling. Reduced motion, forced colors, printing and disabled JavaScript all leave the static page intact. The chapter progression takes inspiration from [Scrollama](https://github.com/russellsamora/scrollama) and the shape transitions from [Cinematic Hero](https://github.com/mstyli04/cinematic-hero). The artwork and renderer are original and require no external scripts.
+Scrolling schedules one frame at a time. At rest, a smaller canvas animates only the local illustration. The pause button freezes the clock. Training, open dialogs and hidden tabs suspend automatic rendering. With reduced motion, the inline SVG in the footer serves as a static signature. The same paths define the header logo, the 40 destination strands, and the depth slices of the monogram. Keep the O counter in the SVG definitions synchronized with its visible outline.
+
+The interactive figure at the top uses a separate perspective renderer in `assets/prism.js`. Drag or press the arrow keys to rotate the model. Network, Surface and Orbit project the same 1,000 points in different arrangements. The figure stops rendering automatically when it leaves the viewport. Prism is served at the canonical site URL. The three earlier alternatives in `preview/` retain their own styles, scripts and noindex directive.
+
+The chapter progression takes inspiration from [Scrollama](https://github.com/russellsamora/scrollama) and the shape transitions from [Cinematic Hero](https://github.com/mstyli04/cinematic-hero). The artwork and renderer are original and require no external scripts.
 
 ## Neural playground
 
@@ -31,7 +35,7 @@ The SciFact comparison in `assets/experiment.js` replays 300 recorded decisions 
 
 ## Before release
 
-When editing interests, keep the ordered labels in `.interests` and the JSON-LD `knowsAbout` array in `index.html` synchronized with the Scholar profile. Update the search and social descriptions as well. Use relative local paths. If the domain changes, update the canonical URL, structured data, social metadata and sitemap together.
+The Research questions section gives examples of work in the fields listed in the introduction. When editing interests, keep the ordered labels in `.interests` and the JSON-LD `knowsAbout` array in `index.html` synchronized with the Scholar profile. Update the search and social descriptions as well. Use relative local paths. If the domain changes, update the canonical URL, structured data, social metadata and sitemap together.
 
 Check navigation, keyboard access, mobile layouts, both themes and static content without JavaScript. Verify the four publication DOIs and the SciFact policy counts of 0, 133 and 300. In the playground, check that rewind and replay reproduce the same values, silencing and restoring one neuron preserves training state, and custom dots can be undone.
 

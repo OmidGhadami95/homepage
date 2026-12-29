@@ -176,9 +176,14 @@ h2{font-size:clamp(42px,4.35vw,64px);letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 /* The scene sits above paper, below the real page and its controls. */
 main>section>.shell,footer>.shell{position:relative;z-index:2}
-#signal-scene{pointer-events:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.32;contain:strict}
+#signal-scene,#signal-live{pointer-events:none;position:fixed;top:0;left:0;z-index:1;contain:strict}
+#signal-scene{width:100%;height:100%;opacity:.32}
+#motion:not([hidden]){display:grid;place-items:center;width:36px;height:40px;margin-right:-8px}
+#motion[data-paused] .still,#motion:not([data-paused]) .animate{display:none}
+@media(max-width:1170px){#motion:not([hidden]){margin-right:-3px}}
+@media(max-width:930px) and (max-height:480px){#motion:not([hidden]){margin-right:0;width:32px}}
 @media (prefers-reduced-motion:reduce),(forced-colors:active),print{
- #signal-scene{display:none!important}
+ #signal-scene,#signal-live,#motion{display:none!important}
 }
 /* Full-bleed chapters. Each background is present even without scripting. */
 .band{padding-block:clamp(62px,6.1vw,94px);position:relative;color:var(--ink);background:var(--paper)}
@@ -193,6 +198,9 @@ main>section>.shell,footer>.shell{position:relative;z-index:2}
 .band:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 75% 550px at 95% 0,var(--wash),transparent);opacity:.58}
 :root:not([data-theme=dark]) #experience{--muted:#555962}
 @media(max-width:840px){.band{padding:46px 0 54px}}
+@media screen and (max-width:700px) and (prefers-reduced-motion:no-preference){
+ #signal-scene:not([hidden])~main .band{padding-top:clamp(104px,28vw,128px)}
+}
 .section-head,.more{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .more{color:var(--blue);font-size:15px;font-weight:550;line-height:1.4}
 .more:hover,.paper h3 a:hover,.link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -314,4 +322,28 @@ details[open]>summary:after{content:"\f63b"}
  #experience .section-head{flex-wrap:nowrap}
  .desk{width:63px;height:64px}
  #academic-title{font-size:31px}
+}
+
+/* Reveal the new palette from the theme switch without moving any text. */
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-still])::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  :root:not([data-still])::view-transition-new(root){mix-blend-mode:normal;animation:develop .46s cubic-bezier(.24,.78,.24,1) both}
+  :root:not([data-still]) :is(.profiles i,.more i,.project-list i,.go,#motion svg,#theme i){transition:transform .23s ease}
+  :root:not([data-still]) :is(.more,.project-list a):is(:hover,:focus-visible) i{transform:translate(2px,-2px)}
+  :root:not([data-still]) .profiles a:is(:hover,:focus-visible) i{transform:translateY(-2px)}
+  :root:not([data-still]) :is(#motion,#theme):hover :is(svg,i){transform:scale(1.1)}
+  :root:not([data-still]) .go:hover{transform:rotate(9deg)}
+}
+@keyframes develop{
+  from{clip-path:circle(0 at var(--reveal-x) var(--reveal-y))}
+  to{clip-path:circle(145vmax at var(--reveal-x) var(--reveal-y))}
+}
+:root[data-still]{scroll-behavior:auto}
+.volume[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-still]) nav a[aria-current]{animation:arrive .26s cubic-bezier(.2,.72,.25,1)}
+}
+@keyframes arrive{
+ from{transform:translateX(var(--arrival,0)) scale(.96)}
+ to{transform:none}
 }

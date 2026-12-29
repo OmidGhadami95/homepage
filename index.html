@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-design="prism" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="assets/og.png" type="image/png">
-<meta name="theme-color" content="#fafaf7">
+<meta name="theme-color" content="#080e13">
 <title>Omid Ghadami | AI Researcher at Old Dominion University</title>
 <meta name="description" content="Omid Ghadami is a PhD student at Old Dominion University researching deep learning, computer vision, NLP, trustworthy AI and applied machine learning.">
 <meta name="author" content="Omid Ghadami">
@@ -89,12 +89,16 @@
   ]
 }
 </script>
-<link rel="preload" as="font" href="assets/fonts/roman.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/fonts/dm.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
-<script>try{if(localStorage.getItem('og-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<script defer src="assets/site.js?v=3"></script>
-<script defer src="assets/signal.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=prism1">
+<script>
+try {
+  const theme = localStorage.getItem('og-theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch {}
+</script>
+<script defer src="assets/site.js?v=prism1"></script>
+<script defer src="assets/signal.js?v=prism1"></script>
 <link rel="stylesheet" href="assets/lab.css?v=3">
 <script defer src="assets/core.js"></script>
 <script defer src="assets/plot.js"></script>
@@ -105,17 +109,20 @@
 <script defer src="assets/experiment.js"></script>
 <noscript><style>
   .actions #theme,canvas[data-art],.play-link,#playground{display:none!important}
-  .topics article{display:block}
-  .hero{display:block}
+  #research .topics article{display:block}
+  html[data-design] #about-me .hero{display:block}
   .intro p{max-width:720px}
 </style></noscript>
+<link rel="stylesheet" href="assets/prism.css?v=1">
+<script defer src="assets/prism.js?v=1"></script>
 </head>
 <body>
 <canvas id="signal-scene" aria-hidden="true" hidden></canvas>
+<canvas id="signal-live" aria-hidden="true" hidden></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="shell bar">
-    <a class="mark" href="#about-me" aria-label="Omid Ghadami, home">OG<span>.</span></a>
+    <a class="mark" href="#about-me" aria-label="Omid Ghadami, home"><svg viewBox="0 0 474 186" width="57" height="24" aria-hidden="true"><use href="#og-type"/></svg></a>
     <nav aria-label="Main" id="nav">
       <a href="#about-me">About</a>
       <a href="#research">Research</a>
@@ -125,6 +132,13 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="actions">
+      <button type="button" id="motion" aria-label="Pause background animation" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.45" fill="none"/>
+          <path class="still" d="M8.6 8h2.2v8H8.6zm4.6 0h2.2v8h-2.2z"/>
+          <path class="animate" d="M9.5 7.6 16.5 12l-7 4.4Z"/>
+        </svg>
+      </button>
       <button type="button" id="theme" aria-label="Switch to dark mode"><i class="bi bi-moon" aria-hidden="true"></i></button>
       <button type="button" class="play-link" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>Playground</button>
     </div>
@@ -141,7 +155,7 @@
       </div>
       <h1 id="name">Omid <em>Ghadami</em><span>.</span></h1>
       <p>I’m a Ph.D. student in Electrical and Computer Engineering at <a href="https://www.odu.edu/ece">Old Dominion University</a>.</p>
-      <p>I study how models respond when evidence is missing or unreliable.</p>
+      <p>I study how vision and language models respond to missing or unreliable evidence.</p>
       <div class="interests">
         <h2 id="interest-title">Research interests</h2>
         <ul aria-labelledby="interest-title" role="list">
@@ -159,6 +173,17 @@
         <a href="https://www.linkedin.com/in/omid-ghadami"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
       </div>
     </div>
+    <figure class="volume" hidden aria-label="Interactive three-dimensional neural network illustration">
+      <canvas id="volume-art" tabindex="0" role="img" aria-label="Rotatable model. Drag or use the arrow keys to rotate."></canvas>
+      <figcaption>
+        <span class="rotate-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 14c-6-4 0-8 7-8s13 4 7 8c-3 2-8 3-13 1m4-3-4 3 4 4"/></svg>Drag to rotate</span>
+        <div class="views" role="group" aria-label="Model geometry">
+          <button aria-pressed="true">Network</button>
+          <button aria-pressed="false">Surface</button>
+          <button aria-pressed="false">Orbit</button>
+        </div>
+      </figcaption>
+    </figure>
     <div id="playground">
       <div id="lab" role="region" aria-labelledby="lab-title">
         <div class="lab-head">
@@ -249,22 +274,31 @@
   </section>
   <section class="band" id="research" aria-labelledby="focus-title">
     <div class="shell">
-    <div class="section-head"><h2 id="focus-title">Research focus</h2><a class="more" href="#selective-projects">Explore projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
+    <div class="section-head"><h2 id="focus-title">Research questions</h2><a class="more" href="#selective-projects">Explore projects <i class="bi bi-arrow-down" aria-hidden="true"></i></a></div>
     <div class="topics">
       <article>
-        <canvas data-art="trust" aria-hidden="true"></canvas>
-        <h3>Trustworthy AI</h3>
-        <p>Can we trust a model’s confidence when its answers change? I study uncertainty, temporal robustness and how language models respond to adversarial prompts.</p>
+        <canvas data-art="vision" aria-hidden="true"></canvas>
+        <div>
+          <span class="topic">Computer Vision</span>
+          <h3>Which lines still connect in a faded drawing?</h3>
+          <p>A single gap can change how a model reads an engineering diagram. I use deep learning to segment the lines while preserving their connections.</p>
+        </div>
       </article>
       <article>
         <canvas data-art="language" aria-hidden="true"></canvas>
-        <h3>Natural language processing</h3>
-        <p>I use text to study caregiver well-being and test when language models need to look up evidence to verify scientific claims.</p>
+        <div>
+          <span class="topic">NLP</span>
+          <h3>When does a language model need more evidence?</h3>
+          <p>I test when a model should retrieve evidence to verify a scientific claim. In healthcare, I also use text to study caregiver well-being.</p>
+        </div>
       </article>
       <article>
-        <canvas data-art="vision" aria-hidden="true"></canvas>
-        <h3>Computer vision</h3>
-        <p>In a faded engineering drawing, a single broken line can change what connects to what. I develop segmentation methods to preserve those connections.</p>
+        <canvas data-art="trust" aria-hidden="true"></canvas>
+        <div>
+          <span class="topic">Trustworthy AI</span>
+          <h3>When can we trust a model’s confidence?</h3>
+          <p>I study how a model’s answers and uncertainty change over time and how language models respond to adversarial prompts.</p>
+        </div>
       </article>
     </div>
     </div>
@@ -457,18 +491,33 @@
 </main>
 <footer id="contact">
   <div class="shell">
-    <div class="section-head">
-      <h2>Get in <em>touch</em></h2>
-      <a href="#about-me" class="back">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
-    </div>
-    <p>Interested in a paper, the code or a research collaboration?</p>
-    <div class="address"><a href="mailto:oghad001@odu.edu">oghad001@odu.edu</a>
-      <button type="button" id="copy" hidden aria-label="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button>
-      <span id="copied" role="status"></span>
+    <div class="contact-row">
+      <div class="contact-copy">
+        <h2>Get in <em>touch</em></h2>
+        <p>Interested in a paper, the code or a research collaboration?</p>
+        <div class="address"><a href="mailto:oghad001@odu.edu">oghad001@odu.edu</a>
+          <button type="button" id="copy" hidden aria-label="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button>
+          <span id="copied" role="status"></span>
+        </div>
+      </div>
+      <div class="signature" aria-hidden="true">
+        <svg viewBox="-25 -40 524 266" aria-hidden="true">
+          <g id="og-type" fill="currentColor">
+            <path fill-rule="evenodd" d="M 85 7 H 155 C 191 7 209 28 203 63 L 193 121 C 186 161 164 179 127 179 H 57 C 21 179 3 158 9 123 L 19 65 C 26 25 48 7 85 7 Z M 88 49 C 75 49 69 55 66 69 L 58 116 C 56 130 62 137 75 137 H 124 C 137 137 143 131 146 117 L 154 70 C 156 56 150 49 137 49 Z"/>
+            <path d="M 413 62 H 364 Q 364 49 347 49 H 297 C 284 49 278 55 275 69 L 267 116 C 265 130 271 137 284 137 H 343 L 347 114 H 302 L 323 80 H 410 L 398 148 L 361 179 H 266 C 230 179 212 158 218 123 L 228 65 C 235 25 257 7 294 7 H 364 C 400 7 419 26 413 62 Z"/>
+            <path class="period" d="M 422 136 H 466 L 459 177 H 415 Z"/>
+          </g>
+          <defs>
+            <path d="M 85 7 H 155 C 191 7 209 28 203 63 L 193 121 C 186 161 164 179 127 179 H 57 C 21 179 3 158 9 123 L 19 65 C 26 25 48 7 85 7 Z"/>
+            <path d="M 88 49 C 75 49 69 55 66 69 L 58 116 C 56 130 62 137 75 137 H 124 C 137 137 143 131 146 117 L 154 70 C 156 56 150 49 137 49 Z"/>
+          </defs>
+        </svg>
+      </div>
     </div>
     <div class="end">
       <span>© Omid Ghadami · Norfolk, Virginia</span>
       <div><a href="https://scholar.google.com/citations?hl=en&amp;user=BzxHbp8AAAAJ">Google Scholar</a><a href="https://github.com/OmidGhadami95">GitHub</a><a href="https://www.linkedin.com/in/omid-ghadami">LinkedIn</a></div>
+      <a href="#about-me" class="back">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
     </div>
   </div>
 </footer>
