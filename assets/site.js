@@ -1,3 +1,12 @@
+// Drop the old preview version tag without reloading or losing a section link.
+if (location.search) {
+  const url = new URL(location.href);
+  if (url.searchParams.get('v') === 'clean3') {
+    url.searchParams.delete('v', 'clean3');
+    history.replaceState(history.state, '', url);
+  }
+}
+
 const root = document.documentElement;
 const nav = document.querySelector('#nav');
 const theme = document.querySelector('#theme');
