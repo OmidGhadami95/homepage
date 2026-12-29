@@ -43,7 +43,7 @@
     const wide = width>930, phone = width<=620;
     const margin = bounds[0].w*.05;
     const rail = rect(document.querySelector('.track h3'));
-    const [home, research, papers, projects, experience, footer] = bounds;
+    const [home, papers, projects, experience, footer] = bounds;
     const y = box => box.y-bar;
     const mid = bar + .43*(height-bar);
     const head = sections.map(s => rect(s.querySelector('h1,h2')));
@@ -69,34 +69,35 @@
     // Short headers on a phone get a small illustration above the title.
     // On larger screens keep the graphic between the name and the action.
     const narrow=width<=700;
-    function chapter(i,scale,ratio,space,dy=0) {
+    function chapter(i,shape,scale,ratio,space,dy=0) {
       const box=bounds[i];
       const room=rect(sections[i].querySelector('.section-head')).y-box.y;
       if (narrow) {
-        const figureSize=[0,1.32,2.06,1.76,1.02][i]*room;
-        key(y(box),i,width*.5,bar+room*(i===2?.63:.50),figureSize);
+        const figureSize=[0,2.06,1.76,1.02][i]*room;
+        key(y(box),shape,width*.5,bar+room*(shape===2?.63:.50),figureSize);
         return;
       }
       const cy=min(title(i)+dy,bar+space*.5);
-      const heightLimit=[0,.31,.235,.216,.405][i];
+      const heightLimit=[0,.235,.216,.405][i];
       const size=min(large*scale,(cy-bar-17)/heightLimit);
-      key(y(box),i,width*ratio,cy,max(80,size));
+      key(y(box),shape,width*ratio,cy,max(80,size));
     }
     key(0,0,heroX,heroY,heroSize);
-    key(.42*y(research),.34,wide ? intro.x+intro.w*.93 : edge,mid,small);
-    chapter(1,.69,.54,rect(document.querySelector('.topics')).y-research.y);
-    if (narrow) key(y(research)+170,1.15,edge,bar+150,small);
-    key(y(research)+research.h*.48,1.55,edge,mid,small);
-    chapter(2,1.13,.595,rect(document.querySelector('.filters')).y-papers.y+72,wide?19:3);
+    // Keep the feature maps in the transition from the introduction to the papers.
+    const approach=y(papers);
+    key(approach*.36,.34,wide ? intro.x+intro.w*.93 : edge,mid,small);
+    key(approach*.62,1,wide ? width*.42 : edge,mid,small*.84);
+    key(approach*.82,1.55,edge,mid,small);
+    chapter(1,2,1.13,.595,rect(document.querySelector('.filters')).y-papers.y+72,wide?19:3);
     if (!wide) key(y(papers)+min(162,papers.h*.32),2.09,edge,bar+155,small);
     key(y(papers)+papers.h*.45,2.21,!wide ? edge : width*.102,mid,small*1.12);
     key(y(papers)+papers.h*.72,2.66,!wide ? edge : width*.14,mid,small);
     const usable=min(rect(document.querySelector('.sf-story')).y,rect(document.querySelector('.sf-chart')).y)-projects.y;
-    chapter(3,.79,.562,usable);
+    chapter(2,3,.79,.562,usable);
     // Move through the outer margin before the chart reaches center stage.
     key(y(projects)+min(wide?196:135,projects.h*.25),3.17,edge,bar+min(176,height*.34),small);
     key(y(projects)+projects.h*.46,3.28,edge,mid,small*1.27);
-    chapter(4,.699,wide?.655:.615,rect(document.querySelector('.track')).y-experience.y);
+    chapter(3,4,.699,wide?.655:.615,rect(document.querySelector('.track')).y-experience.y);
     const room = max(0,end-y(experience));
     key(y(experience)+room*.38,4.07,width>850 ? rail.x+rail.w*.4 : edge,mid,small*.97);
     key(y(experience)+room*.65,4.25,width>850 ? rail.x+rail.w*.55 : edge,mid,small*1.06);
@@ -369,7 +370,7 @@
     function hide(selector,opacity,pad,inline=false) {
       pen.globalAlpha=opacity;
       for (const el of document.querySelectorAll(selector)) {
-        if (el.tagName!=='SUMMARY' && el.closest('details:not([open])')) continue;
+        if (el.closest('details:not([open])') && !el.closest('summary')) continue;
         if (!el.getClientRects().length) continue;
         // Avoid reserving an entire grid track for a short label.
         if (inline) range.selectNodeContents(el);
@@ -379,10 +380,9 @@
       }
     }
     hide('h1,.section-head h2,.track h3',.58,4,true);
-    hide('.identity img,.identity>div,.desk,.more,.back,.profiles a,.go,.project-list i,.filters button,.address a,#copy,#copied,.end',.98,6);
-    hide('.intro p,.interests li,#interest-title,.topics h3,.topics p,.paper h3,.paper p,.meta,.byline,.submission,.project-list h3,.project-list p,.track h4,.track p,.date,summary,.extra ul,#contact p',.91,5,true);
+    hide('.identity img,.identity>div,.desk,.more,.back,.profiles a,.fold summary,.project-list i,.filters button,.address a,#copy,#copied,.end',.98,6);
+    hide('.intro p,.interests li,#interest-title,.paper h3,.paper p,.meta,.byline,.submission,.project-list h3,.project-list p,.track h4,.track p,.date,summary,.extra ul,#contact p',.91,5,true);
     hide('.sf-story,.sf-chart,.lab-note h2,.lab-note p,.lab-note button',.96,4);
-    hide('canvas[data-art]',.65,0);
     return scale;
   }
 
@@ -395,13 +395,13 @@
     const bottom=min(height,Math.ceil(pose.y+pose.size*.58));
     const primary=bounds.findIndex(box=>box.y<=y && box.y+box.h>=y+height);
     const colors=folio ? (dark ?
-      ['#f5957a','#fe976b','#ffbc8d','#ff9677','#ffab81','#ffead0'] :
-      ['#b93818','#bb3616','#ba401f','#ff9677','#b3421d','#ffead0']) :
+      ['#f5957a','#ffbc8d','#ff9677','#ffab81','#ffead0'] :
+      ['#b93818','#ba401f','#ff9677','#b3421d','#ffead0']) :
       prism ? (dark ?
-      ['#62d6da','#88eed9','#7dceee','#8beeda','#a2ede7','#b7fff9'] :
-      ['#006e69','#00847d','#227790','#16655f','#065960','#b7fff9']) : dark ?
-      ['#96baff','#abc6ff','#ffcf9c','#94baff','#8fe4cd','#e4f5ff'] :
-      ['#244fe1','#204dd4','#3254cb','#94baff','#007e80','#e4f5ff'];
+      ['#62d6da','#7dceee','#8beeda','#a2ede7','#b7fff9'] :
+      ['#006e69','#227790','#16655f','#065960','#b7fff9']) : dark ?
+      ['#96baff','#ffcf9c','#94baff','#8fe4cd','#e4f5ff'] :
+      ['#244fe1','#3254cb','#94baff','#007e80','#e4f5ff'];
     const ink=primary>=0?colors[primary]:ctx.createLinearGradient(0,0,0,height);
     if (primary<0) bounds.forEach((box,i) => {
       if (box.y+box.h<y || box.y>y+height) return;
@@ -811,8 +811,8 @@
     }
     live.style.transform='translate3d('+left+'px,'+top+'px,0)';
     const band=bounds.findIndex(box=>last+y>=box.y && last+y<box.y+box.h);
-    const night=dark || (!prism && band===3) || band===5;
-    color=folio?(night?'#ffdd96':'#bc3816'):prism?(night?'#67ffe0':'#006763'):night ? band===5 ? '#b7eeff' : '#7cdcff' : band===4 ? '#008484' : '#2959df';
+    const night=dark || (!prism && band===2) || band===4;
+    color=folio?(night?'#ffdd96':'#bc3816'):prism?(night?'#67ffe0':'#006763'):night ? band===4 ? '#b7eeff' : '#7cdcff' : band===4 ? '#008484' : '#2959df';
     core=night ? '#ffffff' : folio?'#ffecd6':'#ccffff';
     tile={left,top,w,h};
     pen.setTransform(pw/w,0,0,ph/h,-left*pw/w,-top*ph/h);

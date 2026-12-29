@@ -79,11 +79,6 @@ html[data-design=prism][data-theme=dark]{
 .ink-header{width:60px;height:43px;display:block;pointer-events:none}
 @media(max-width:700px){.ink-header{width:52px;height:38px}}
 @media(max-height:460px) and (min-width:540px){.ink-header{width:44px;height:32px}}
-.topic{display:block;font:550 12px/1.5 var(--mono);text-transform:uppercase;color:var(--blue);letter-spacing:.085em;margin:0 0 11px}
-.topics h3{font-weight:560;line-height:1.19;letter-spacing:-.034em;text-wrap:balance}
-.topics p{margin-top:13px;text-wrap:pretty}
-@media(min-width:611px) and (max-width:840px){.topics article{align-items:center}.topics canvas{grid-row:auto}}
-@media(max-width:610px){.topics{gap:34px}.topics p{margin-top:10px}.topics canvas{margin-bottom:6px}}
 @media screen{
  [data-design=prism] #contact{
    background:#091317;

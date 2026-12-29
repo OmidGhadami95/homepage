@@ -38,19 +38,19 @@ html[data-design=folio] .profiles{margin-top:20px}
 html[data-design=folio] .profiles a{font-weight:550}
 html[data-design=folio] #playground{grid-column:2;position:relative;z-index:1}
 html[data-design=folio] :is(#lab,#guide){--stroke:var(--line);--panel:var(--sheet);--control:var(--soft);--dim:var(--muted);--primary:#af301a;--accent:var(--blue);--tint:var(--soft);border-radius:0;box-shadow:none;border:1px solid var(--line)}
-html[data-design=folio] :is(#studio,#map,#datasets,#lab button,.go,.filters button){border-radius:2px}
+html[data-design=folio] :is(#studio,#map,#datasets,#lab button,.filters button){border-radius:2px}
 html[data-design=folio] #lab-title{font:400 clamp(23px,4.4cqi,32px)/1.12 var(--serif);letter-spacing:-.023em}
 html[data-design=folio] #lab #datasets button[aria-pressed=true]{box-shadow:none}
 html[data-design=folio] #lab #run:hover{background:#882511}
 html[data-design=folio] main{counter-reset:chapter}
-html[data-design=folio] main :is(#research,#publication-records,#experience,#selective-projects).band{--paper:inherit;--soft:inherit;--line:inherit;--blue:inherit;--text:inherit;--ink:inherit;--muted:inherit;counter-increment:chapter;border-top:1px solid var(--ink)}
+html[data-design=folio] main :is(#publication-records,#experience,#selective-projects).band{--paper:inherit;--soft:inherit;--line:inherit;--blue:inherit;--text:inherit;--ink:inherit;--muted:inherit;counter-increment:chapter;border-top:1px solid var(--ink)}
 html[data-design=folio] .band:before{display:none}
-html[data-design=folio] main #research,html[data-design=folio] main #experience{background:var(--soft)}
+html[data-design=folio] main #experience{background:var(--soft)}
 html[data-design=folio] main #selective-projects.band{--paper:#24211f;--ink:#fff9e8;--text:#e9decc;--line:#635853;--muted:#cfc0b5;--blue:#ff9574;--soft:#423932;background:var(--paper)}
 html[data-design=folio] .section-head h2{font-size:clamp(40px,5.35vw,78px);line-height:1.05;letter-spacing:-.038em}
 html[data-design=folio] .band .section-head h2:before{content:counter(chapter,decimal-leading-zero);font:500 clamp(11px,1.1vw,16px)/1 var(--mono);vertical-align:top;display:inline-block;margin:.69em 1.1em 0 0;letter-spacing:0;color:var(--blue)}
 html[data-design=folio] .more{font-weight:550}
-html[data-design=folio] .topics h3,html[data-design=folio] .paper h3,html[data-design=folio] .project-list h3{font:400 clamp(27px,2.45vw,36px)/1.1 var(--serif);letter-spacing:-.014em}
+html[data-design=folio] .paper h3,html[data-design=folio] .project-list h3{font:400 clamp(27px,2.45vw,36px)/1.1 var(--serif);letter-spacing:-.014em}
 html[data-design=folio] .paper .meta{font:italic 400 32px/1 var(--serif)}
 html[data-design=folio] .track h3{font-style:italic}
 html[data-design=folio] .track h4{font-weight:600}
